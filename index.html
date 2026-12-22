@@ -1,256 +1,178 @@
-var defaultBoats = [
-  { id: 1, cat: 'fishing', meta: '🇯🇵 일본매물 · 연안 낚시보트', title: 'YAMAHA YFR-27EX (27ft)', jpy: '¥8,500,000~', krw: '1:1 견적 산출', img: '', isDef: true },
-  { id: 2, cat: 'fishing', meta: '🇯🇵 일본매물 · 디젤 피싱보트', title: 'YANMAR FX27Z (27ft)', jpy: '¥9,500,000~', krw: '1:1 견적 산출', img: '', isDef: true },
-  { id: 3, cat: 'cruiser', meta: '🇯🇵 일본매물 · 레저/캐빈보트', title: 'YAMAHA SR-XX (24ft)', jpy: '¥5,500,000~', krw: '1:1 견적 산출', img: '', isDef: true },
-  { id: 4, cat: 'engine', meta: '🇯🇵 일본 직수입 · 선외기/파츠', title: '일본 선외기 · 순정 부품 직구', jpy: '전 마력대 수배', krw: '모델별 맞춤 견적', img: '', isDef: true }
-];
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YJG Marine | 일본 보트 직수입</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  body { background: #090d16; color: #f8fafc; }
+  button { cursor: pointer; border: none; background: none; font: inherit; }
+  header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 14px 16px; position: sticky; top: 0; z-index: 10; }
+  .nav { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand { font-size: 20px; font-weight: 900; color: #38bdf8; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .b-dark { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .b-blue { background: #0284c7; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .b-green { background: #059669; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .cats { max-width: 1080px; margin: 12px auto 0; display: flex; gap: 14px; border-top: 1px solid #1e293b; padding-top: 10px; }
+  .cat { color: #94a3b8; font-size: 13px; font-weight: 700; }
+  .cat.on { color: #38bdf8; }
+  .main { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
+  .hero { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; overflow: hidden; }
+  .pic { height: 140px; background: #1e293b; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #38bdf8; position: relative; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .del { position: absolute; top: 8px; right: 8px; background: #ef4444; color: #fff; font-size: 11px; padding: 3px 7px; border-radius: 4px; }
+  .info { padding: 14px; }
+  .box { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99; align-items: center; justify-content: center; padding: 16px; }
+  .modal.show { display: flex; }
+  .m-box { background: #111827; border: 1px solid #334155; border-radius: 12px; width: 100%; max-width: 380px; padding: 20px; }
+  .inp { width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 9px; border-radius: 6px; margin: 6px 0 12px; }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
 
-var boats = JSON.parse(localStorage.getItem('yjg_boats') || 'null') || defaultBoats;
-var adminCred = JSON.parse(localStorage.getItem('yjg_admin') || 'null') || { id: 'admin', pw: '1234' };
-var currentUser = JSON.parse(localStorage.getItem('yjg_user') || 'null');
-var currentCat = 'all';
-var generatedCode = '';
-var isVerified = false;
+<header>
+  <div class="nav">
+    <div class="brand">YJG MARINE</div>
+    <div class="btns">
+      <span id="uName" class="hide" style="font-size:12px; color:#38bdf8; font-weight:700;"></span>
+      <button type="button" id="openLogin" class="b-dark">로그인</button>
+      <button type="button" id="openJoin" class="b-dark">회원가입</button>
+      <button type="button" id="openAdd" class="b-green hide">+ 매물등록</button>
+      <button type="button" id="openAdmin" class="b-dark hide">관리자수정</button>
+      <button type="button" id="doLogout" class="b-dark hide">로그아웃</button>
+    </div>
+  </div>
+  <div class="cats">
+    <button type="button" class="cat on" data-c="all">전체</button>
+    <button type="button" class="cat" data-c="fishing">낚시보트</button>
+    <button type="button" class="cat" data-c="cruiser">레저·크루저</button>
+    <button type="button" class="cat" data-c="engine">선외기·부품</button>
+  </div>
+</header>
 
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+<div class="main">
+  <div class="hero">
+    <h2 style="margin-bottom:8px;">일본 중고보트 · 낚시배 직수입 구매대행</h2>
+    <p style="font-size:13px; color:#94a3b8;">일본 현지 매물 링크만 보내주시면 현지 검수부터 통관, 안전검사까지 투명하게 대행합니다.</p>
+  </div>
 
-function updateHeader() {
-  var isLogged = !!currentUser;
-  var isAdmin = isLogged && currentUser.role === 'admin';
+  <div class="grid" id="list"></div>
 
-  document.getElementById('userLabel').style.display = isLogged ? 'inline-block' : 'none';
-  if (isLogged) document.getElementById('userLabel').textContent = isAdmin ? '👑 관리자' : '👤 ' + currentUser.name;
+  <div class="box">
+    <h3 style="font-size:16px; margin-bottom:10px;">일본 보트 예상 수입비용 계산기</h3>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <input type="number" id="jpyVal" placeholder="현지 가격(만 엔)" style="background:#1e293b; border:1px solid #334155; color:#fff; padding:8px 12px; border-radius:6px; width:160px;">
+      <button type="button" id="calcBtn" class="b-blue">계산하기</button>
+      <span id="calcOut" style="font-weight:800; color:#38bdf8; margin-left:10px;">예상 합계: 0 만원</span>
+    </div>
+  </div>
+</div>
 
-  document.getElementById('btnOpenLogin').style.display = isLogged ? 'none' : 'inline-block';
-  document.getElementById('btnOpenSignup').style.display = isLogged ? 'none' : 'inline-block';
-  document.getElementById('btnOpenAdd').style.display = isAdmin ? 'inline-block' : 'none';
-  document.getElementById('btnOpenAdminSet').style.display = isAdmin ? 'inline-block' : 'none';
-  document.getElementById('btnLogout').style.display = isLogged ? 'inline-block' : 'none';
+<div class="modal" id="mLogin">
+  <div class="m-box">
+    <h3 style="margin-bottom:12px;">로그인</h3>
+    <button type="button" id="kakaoBtn" style="width:100%; background:#fee500; color:#000; font-weight:800; padding:10px; border-radius:6px; margin-bottom:12px;">카카오 인증 로그인</button>
+    <input type="text" id="lId" class="inp" placeholder="아이디 (관리자 기본: admin)">
+    <input type="password" id="lPw" class="inp" placeholder="비밀번호 (관리자 기본: 1234)">
+    <button type="button" id="loginSub" class="b-blue" style="width:100%; padding:10px;">로그인</button>
+    <button type="button" class="b-dark close" data-m="mLogin" style="width:100%; margin-top:6px;">닫기</button>
+  </div>
+</div>
 
-  renderBoats();
-}
+<div class="modal" id="mJoin">
+  <div class="m-box">
+    <h3 style="margin-bottom:12px;">본인인증 회원가입</h3>
+    <input type="text" id="jName" class="inp" placeholder="실명 입력">
+    <div style="display:flex; gap:6px;">
+      <input type="tel" id="jPhone" class="inp" placeholder="휴대폰 번호">
+      <button type="button" id="sendSms" class="b-dark" style="height:38px; margin-top:6px;">인증발송</button>
+    </div>
+    <div id="smsBox" class="hide" style="display:flex; gap:6px;">
+      <input type="text" id="jCode" class="inp" placeholder="인증번호 6자리">
+      <button type="button" id="chkSms" class="b-blue" style="height:38px; margin-top:6px;">확인</button>
+    </div>
+    <input type="text" id="jId" class="inp" placeholder="아이디">
+    <input type="password" id="jPw" class="inp" placeholder="비밀번호">
+    <button type="button" id="joinSub" class="b-blue" style="width:100%; padding:10px;">가입완료</button>
+    <button type="button" class="b-dark close" data-m="mJoin" style="width:100%; margin-top:6px;">닫기</button>
+  </div>
+</div>
 
-function renderBoats() {
-  var grid = document.getElementById('cardGrid');
-  var kw = document.getElementById('searchInput').value.toLowerCase();
-  var isAdmin = currentUser && currentUser.role === 'admin';
+<div class="modal" id="mAdd">
+  <div class="m-box">
+    <h3 style="margin-bottom:12px;">신규 매물 등록 (관리자)</h3>
+    <select id="aCat" class="inp">
+      <option value="fishing">낚시보트</option>
+      <option value="cruiser">레저·크루저</option>
+      <option value="engine">선외기·부품</option>
+    </select>
+    <input type="text" id="aTitle" class="inp" placeholder="모델명 (예: YAMAHA YFR-27)">
+    <input type="text" id="aPrice" class="inp" placeholder="가격 (예: ¥8,500,000)">
+    <input type="file" id="aFile" class="inp" accept="image/*">
+    <button type="button" id="addSub" class="b-green" style="width:100%; padding:10px;">등록하기</button>
+    <button type="button" class="b-dark close" data-m="mAdd" style="width:100%; margin-top:6px;">닫기</button>
+  </div>
+</div>
 
-  var filtered = boats.filter(function(b) {
-    var okCat = (currentCat === 'all' || b.cat === currentCat);
-    var okKw = b.title.toLowerCase().indexOf(kw) !== -1 || b.meta.toLowerCase().indexOf(kw) !== -1;
-    return okCat && okKw;
-  });
+<div class="modal" id="mAdmin">
+  <div class="m-box">
+    <h3 style="margin-bottom:12px;">관리자 계정 변경</h3>
+    <input type="text" id="newId" class="inp" placeholder="새 관리자 아이디">
+    <input type="password" id="newPw" class="inp" placeholder="새 관리자 비밀번호">
+    <button type="button" id="adminSub" class="b-blue" style="width:100%; padding:10px;">저장하기</button>
+    <button type="button" class="b-dark close" data-m="mAdmin" style="width:100%; margin-top:6px;">닫기</button>
+  </div>
+</div>
 
-  document.getElementById('totalCount').textContent = '총 ' + filtered.length + '건';
-  grid.innerHTML = '';
+<script>
+window.onload = function() {
+  var items = JSON.parse(localStorage.getItem('yjg_items') || 'null') || [
+    { id: 1, cat: 'fishing', title: 'YAMAHA YFR-27EX', price: '¥8,500,000~ (수배가능)', img: '' },
+    { id: 2, cat: 'fishing', title: 'YANMAR FX27Z', price: '¥9,500,000~ (수배가능)', img: '' },
+    { id: 3, cat: 'cruiser', title: 'YAMAHA SR-XX', price: '¥5,500,000~ (수배가능)', img: '' },
+    { id: 4, cat: 'engine', title: '일본 선외기 직구', price: '모델별 견적 문의', img: '' }
+  ];
+  var adm = JSON.parse(localStorage.getItem('yjg_adm') || 'null') || { id: 'admin', pw: '1234' };
+  var user = JSON.parse(localStorage.getItem('yjg_usr') || 'null');
+  var curCat = 'all', smsCode = '', okSms = false;
 
-  filtered.forEach(function(b) {
-    var card = document.createElement('div');
-    card.className = 'card';
+  function show(id) { document.getElementById(id).classList.add('show'); }
+  function hide(id) { document.getElementById(id).classList.remove('show'); }
 
-    var thumb = document.createElement('div');
-    thumb.className = 'thumb';
-
-    var badge = document.createElement('span');
-    badge.className = 'b-top';
-    badge.textContent = b.isDef ? '🇯🇵 수배 대표모델' : '🇯🇵 신규 매물';
-    thumb.appendChild(badge);
-
-    if (isAdmin) {
-      var delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'b-del';
-      delBtn.textContent = '삭제';
-      delBtn.onclick = function() {
-        if (confirm('이 매물을 삭제하시겠습니까?')) {
-          boats = boats.filter(function(item) { return item.id !== b.id; });
-          localStorage.setItem('yjg_boats', JSON.stringify(boats));
-          renderBoats();
-        }
-      };
-      thumb.appendChild(delBtn);
-    }
-
-    if (b.img) {
-      var imgEl = document.createElement('img');
-      imgEl.src = b.img;
-      thumb.appendChild(imgEl);
-    } else {
-      var t1 = document.createElement('strong');
-      t1.textContent = b.title;
-      var t2 = document.createElement('span');
-      t2.style.fontSize = '11px';
-      t2.style.color = '#38bdf8';
-      t2.textContent = 'YJG MARINE 직수입 검수 매물';
-      thumb.appendChild(t1);
-      thumb.appendChild(t2);
-    }
-
-    var body = document.createElement('div');
-    body.className = 'c-body';
-    body.innerHTML = '<div style="font-size:11px;color:#94a3b8;">' + b.meta + '</div>' +
-                     '<div class="c-title">' + b.title + '</div>' +
-                     '<div class="p-box">' +
-                     '<div class="p-row"><span>일본 판매가</span><strong>' + b.jpy + '</strong></div>' +
-                     '<div class="p-row"><span>국내 예상가</span><strong style="color:#38bdf8;">' + b.krw + '</strong></div>' +
-                     '</div>';
-
-    var foot = document.createElement('div');
-    foot.className = 'c-foot';
-
-    var likeBtn = document.createElement('button');
-    likeBtn.type = 'button';
-    likeBtn.className = 'btn-like';
-    likeBtn.textContent = '♡ 찜';
-    likeBtn.onclick = function() {
-      if (!currentUser) { alert('찜하기는 로그인 후 이용 가능합니다.'); openModal('loginModal'); return; }
-      likeBtn.classList.toggle('liked');
-      likeBtn.textContent = likeBtn.classList.contains('liked') ? '♥ 찜됨' : '♡ 찜';
-    };
-
-    var inq = document.createElement('a');
-    inq.href = '#contact';
-    inq.className = 'btn-inq';
-    inq.textContent = '구매대행 문의';
-
-    foot.appendChild(likeBtn);
-    foot.appendChild(inq);
-
-    var topBox = document.createElement('div');
-    topBox.appendChild(thumb);
-    topBox.appendChild(body);
-
-    card.appendChild(topBox);
-    card.appendChild(foot);
-    grid.appendChild(card);
-  });
-}
-
-function setCat(cat, btn) {
-  currentCat = cat;
-  var btns = document.querySelectorAll('.cat-btn');
-  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
-  btn.classList.add('active');
-  renderBoats();
-}
-
-function calcImport() {
-  var v = parseFloat(document.getElementById('jpyInput').value);
-  if (!v || v <= 0) { alert('일본 현지 가격(만 엔)을 숫자로 입력하세요.'); return; }
-  var total = Math.round(v * 9.2 * 1.188);
-  document.getElementById('calcResult').textContent = total.toLocaleString() + ' 만원';
-}
-
-function doKakao() {
-  var name = prompt('카카오 간편 로그인을 진행합니다.\n표시할 닉네임을 입력하세요:', '카카오회원');
-  if (!name) return;
-  currentUser = { name: name + '(카카오)', id: 'kakao_' + Date.now(), role: 'user' };
-  localStorage.setItem('yjg_user', JSON.stringify(currentUser));
-  closeModal('loginModal');
-  closeModal('signupModal');
-  updateHeader();
-  alert(name + '님, 카카오 로그인되었습니다.');
-}
-
-function sendAuthCode() {
-  var ph = document.getElementById('regPhone').value.trim();
-  if (ph.length < 10) { alert('휴대폰 번호를 정확히 입력해 주세요.'); return; }
-  generatedCode = String(Math.floor(100000 + Math.random() * 900000));
-  document.getElementById('authCodeBox').style.display = 'block';
-  isVerified = false;
-  document.getElementById('verifiedMsg').style.display = 'none';
-  alert('[YJG Marine 본인인증]\n인증번호 [' + generatedCode + ']가 발송되었습니다.');
-}
-
-function verifyAuthCode() {
-  if (document.getElementById('regCode').value.trim() === generatedCode && generatedCode !== '') {
-    isVerified = true;
-    document.getElementById('verifiedMsg').style.display = 'block';
-    alert('본인인증이 확인되었습니다.');
-  } else {
-    alert('인증번호가 일치하지 않습니다.');
+  function syncUI() {
+    var isAdm = user && user.role === 'admin';
+    document.getElementById('uName').textContent = user ? user.name : '';
+    document.getElementById('uName').classList.toggle('hide', !user);
+    document.getElementById('openLogin').classList.toggle('hide', !!user);
+    document.getElementById('openJoin').classList.toggle('hide', !!user);
+    document.getElementById('openAdd').classList.toggle('hide', !isAdm);
+    document.getElementById('openAdmin').classList.toggle('hide', !isAdm);
+    document.getElementById('doLogout').classList.toggle('hide', !user);
+    draw();
   }
-}
 
-function handleSignup() {
-  var name = document.getElementById('regName').value.trim();
-  var id = document.getElementById('regId').value.trim();
-  var pw = document.getElementById('regPw').value.trim();
-  if (!name || !id || !pw) { alert('모든 항목을 입력해 주세요.'); return; }
-  if (!isVerified) { alert('휴대폰 본인인증을 먼저 완료해 주세요.'); return; }
-  if (id === adminCred.id) { alert('사용할 수 없는 아이디입니다.'); return; }
-
-  var users = JSON.parse(localStorage.getItem('yjg_users') || '[]');
-  for (var i = 0; i < users.length; i++) {
-    if (users[i].id === id) { alert('이미 사용 중인 아이디입니다.'); return; }
-  }
-  users.push({ name: name, id: id, pw: pw, role: 'user' });
-  localStorage.setItem('yjg_users', JSON.stringify(users));
-  alert('회원가입이 완료되었습니다. 로그인해 주세요.');
-  closeModal('signupModal');
-  openModal('loginModal');
-}
-
-function handleLogin() {
-  var id = document.getElementById('loginId').value.trim();
-  var pw = document.getElementById('loginPw').value.trim();
-  if (id === adminCred.id && pw === adminCred.pw) {
-    currentUser = { name: '관리자', id: adminCred.id, role: 'admin' };
-    localStorage.setItem('yjg_user', JSON.stringify(currentUser));
-    closeModal('loginModal');
-    updateHeader();
-    alert('관리자 모드로 로그인되었습니다.');
-    return;
-  }
-  var users = JSON.parse(localStorage.getItem('yjg_users') || '[]');
-  var found = null;
-  for (var i = 0; i < users.length; i++) {
-    if (users[i].id === id && users[i].pw === pw) { found = users[i]; break; }
-  }
-  if (found) {
-    currentUser = found;
-    localStorage.setItem('yjg_user', JSON.stringify(currentUser));
-    closeModal('loginModal');
-    updateHeader();
-  } else {
-    alert('아이디 또는 비밀번호가 일치하지 않습니다.');
-  }
-}
-
-function logout() {
-  currentUser = null;
-  localStorage.removeItem('yjg_user');
-  updateHeader();
-}
-
-function openAdminSet() {
-  document.getElementById('newAdminId').value = adminCred.id;
-  document.getElementById('newAdminPw').value = '';
-  openModal('adminSettingModal');
-}
-
-function saveAdminAccount() {
-  var nid = document.getElementById('newAdminId').value.trim();
-  var npw = document.getElementById('newAdminPw').value.trim();
-  if (!nid || !npw) { alert('새 아이디와 비밀번호를 모두 입력해 주세요.'); return; }
-  adminCred = { id: nid, pw: npw };
-  localStorage.setItem('yjg_admin', JSON.stringify(adminCred));
-  currentUser.id = nid;
-  localStorage.setItem('yjg_user', JSON.stringify(currentUser));
-  closeModal('adminSettingModal');
-  alert('관리자 계정이 변경되었습니다.');
-}
-
-function handleAddBoat() {
-  var cat = document.getElementById('newCat').value;
-  var title = document.getElementById('newTitle').value.trim();
-  var jpy = document.getElementById('newJpy').value.trim() || '가격 문의';
-  var krw = document.getElementById('newKrw').value.trim() || '별도 견적';
-  var file = document.getElementById('newImg').files[0];
-  if (!title) { alert('보트 모델명을 입력해 주세요.'); return; }
-
-  var metas = { fishing: '🇯🇵 일본매물 · 연안 낚시보트', cruiser: '🇯🇵 일본매물 · 레저/캐빈보트', engine: '🇯🇵 일본 직수입 · 선외기/파츠' };
-  function finish(imgUrl) {
-    boats.unshift({ id: Date.now(), cat: cat, meta: metas[cat], title: title, jpy: jpy, krw: krw, img: imgUrl, isDef: false });
-    localStorage.setItem('yjg_boats', JSON.stringify(boats));
+  function draw() {
+    var box = document.getElementById('list');
+    box.innerHTML = '';
+    var isAdm = user && user.role === 'admin';
+    items.filter(function(x) { return curCat === 'all' || x.cat === curCat; }).forEach(function(x) {
+      var c = document.createElement('div'); c.className = 'card';
+      var p = document.createElement('div'); p.className = 'pic';
+      if (x.img) { var im = document.createElement('img'); im.src = x.img; p.appendChild(im); }
+      else { p.textContent = x.title; }
+      if (isAdm) {
+        var db = document.createElement('button'); db.className = 'del'; db.textContent = '삭제';
+        db.onclick = function() {
+          items = items.filter(function(i) { return i.id !== x.id; });
+          localStorage.setItem('yjg_items', JSON.stringify(items)); draw();
+        };
+        p.appendChild(db);
+      }
+      var inf = document.createElement('div'); inf.className = 'info';
+      var t = document.createElement('div'); t.style.fontWeight = '800'; t.textContent = x.title;
