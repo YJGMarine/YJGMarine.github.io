@@ -131,13 +131,14 @@
 </div>
 
 <script>
-window.onload = function() {
-  var items = JSON.parse(localStorage.getItem('yjg_items') || 'null') || [
+document.addEventListener('DOMContentLoaded', function() {
+  var defItems = new Array(
     { id: 1, cat: 'fishing', title: 'YAMAHA YFR-27EX', price: '¥8,500,000~ (수배가능)', img: '' },
     { id: 2, cat: 'fishing', title: 'YANMAR FX27Z', price: '¥9,500,000~ (수배가능)', img: '' },
     { id: 3, cat: 'cruiser', title: 'YAMAHA SR-XX', price: '¥5,500,000~ (수배가능)', img: '' },
     { id: 4, cat: 'engine', title: '일본 선외기 직구', price: '모델별 견적 문의', img: '' }
-  ];
+  );
+  var items = JSON.parse(localStorage.getItem('yjg_items') || 'null') || defItems;
   var adm = JSON.parse(localStorage.getItem('yjg_adm') || 'null') || { id: 'admin', pw: '1234' };
   var user = JSON.parse(localStorage.getItem('yjg_usr') || 'null');
   var curCat = 'all', smsCode = '', okSms = false;
@@ -175,4 +176,3 @@ window.onload = function() {
         p.appendChild(db);
       }
       var inf = document.createElement('div'); inf.className = 'info';
-      var t = document.createElement('div'); t.style.fontWeight = '800'; t.textContent = x.title;
