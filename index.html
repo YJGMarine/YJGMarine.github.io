@@ -8,12 +8,12 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         body { font-family: 'Noto Sans KR', sans-serif; scroll-behavior: smooth; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
 
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <!-- 상단 헤더 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center gap-4">
             <a href="#" class="flex items-center gap-2 shrink-0">
                 <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-black text-lg">Y</div>
@@ -21,59 +21,63 @@
             </a>
 
             <div class="hidden md:flex flex-1 max-w-md relative">
-                <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="모델명 검색 (예: YFR, UF, YANMAR...)" class="w-full bg-slate-100 border border-slate-200 rounded-full pl-4 pr-10 py-2 text-sm focus:outline-none focus:bg-white focus:border-blue-500 transition">
+                <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="모델명 검색 (예: YFR, YANMAR, SR...)" class="w-full bg-slate-100 border border-slate-200 rounded-full pl-4 pr-10 py-2 text-sm focus:outline-none focus:bg-white focus:border-blue-500">
                 <span class="absolute right-3.5 top-2 text-slate-400">🔍</span>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
                 <a href="#japan-sites" class="hidden sm:inline-block text-xs font-bold text-slate-600 hover:text-blue-600 px-3 py-2">일본 매물찾기</a>
-                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg transition shadow-sm">구매대행 신청</a>
+                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg transition">구매대행 신청</a>
             </div>
         </div>
 
+        <!-- 카테고리 바 -->
         <div class="border-t border-slate-100 bg-white">
-            <div class="max-w-6xl mx-auto px-4 flex items-center gap-6 overflow-x-auto no-scrollbar text-sm font-bold text-slate-600">
+            <div class="max-w-6xl mx-auto px-4 flex items-center gap-6 overflow-x-auto text-sm font-bold text-slate-600">
                 <button onclick="setCategory('all', this)" class="cat-btn py-3 border-b-2 border-blue-600 text-blue-600 shrink-0">전체</button>
                 <button onclick="setCategory('fishing', this)" class="cat-btn py-3 border-b-2 border-transparent hover:text-slate-900 shrink-0">🇯🇵 낚시보트</button>
                 <button onclick="setCategory('cruiser', this)" class="cat-btn py-3 border-b-2 border-transparent hover:text-slate-900 shrink-0">🛥️ 레저·크루저</button>
                 <button onclick="setCategory('engine', this)" class="cat-btn py-3 border-b-2 border-transparent hover:text-slate-900 shrink-0">⚙️ 선외기·부품</button>
-                <a href="#calculator" class="py-3 border-b-2 border-transparent hover:text-blue-600 shrink-0 ml-auto text-xs text-blue-600">🧮 수입 예상비용 계산기</a>
+                <a href="#calculator" class="py-3 border-b-2 border-transparent hover:text-blue-600 shrink-0 ml-auto text-xs text-blue-600">🧮 수입 비용 계산기</a>
             </div>
         </div>
     </header>
 
+    <!-- 메인 배너 (실제 바다/보트 이미지 배경) -->
     <section class="max-w-6xl mx-auto px-4 pt-6">
-        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 rounded-2xl p-6 md:p-10 text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div>
-                <span class="inline-block bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-bold px-2.5 py-1 rounded mb-3">YJG MARINE 일본 직수입 대행</span>
-                <h1 class="text-2xl md:text-3xl font-black leading-snug mb-2">원하시는 일본 보트, 현지 확인부터 국내 인도까지 한번에</h1>
-                <p class="text-slate-300 text-sm">일본 현지 매물 링크만 보내주시면 상태 검수, 해상 운송, 통관, KOMSA 안전검사까지 투명하게 대행합니다.</p>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto shrink-0">
-                <a href="#contact" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-5 py-3.5 rounded-xl text-center transition">구매대행 신청하기 →</a>
-                <a href="https://kakao.com" target="_blank" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm px-5 py-3.5 rounded-xl text-center transition">💬 실시간 구매상담</a>
+        <div class="relative rounded-2xl overflow-hidden bg-slate-900 text-white shadow-md">
+            <img src="https://wikimedia.org" alt="바다 위 보트" class="absolute inset-0 w-full h-full object-cover opacity-40">
+            <div class="relative p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <span class="inline-block bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded mb-3">YJG MARINE 일본 직수입 대행</span>
+                    <h1 class="text-2xl md:text-4xl font-black leading-snug mb-2">원하시는 일본 보트, 현지 확인부터 국내 인도까지 한번에</h1>
+                    <p class="text-slate-200 text-sm md:text-base">일본 현지 매물 링크만 보내주시면 상태 검수, 해상 운송, 통관, KOMSA 안전검사까지 투명하게 대행합니다.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-6 py-3.5 rounded-xl text-center transition shadow">구매대행 신청하기 →</a>
+                    <a href="https://kakao.com" target="_blank" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl text-center transition shadow">💬 실시간 구매상담</a>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- 매물 그리드 리스트 -->
     <main class="max-w-6xl mx-auto px-4 py-8">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-2">
             <div class="flex items-center gap-2">
                 <h2 class="text-lg font-black text-slate-900">수배 가능 대표 모델</h2>
-                <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">매물 등록 준비중 · 1:1 수배 가능</span>
+                <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full">매물 등록 준비중 · 1:1 수배 가능</span>
             </div>
-            <p class="text-xs text-slate-500">* 실제 판매 매물 업데이트 전이며, 아래 모델 외 일본 전 차종 수배가 가능합니다.</p>
+            <p class="text-xs text-slate-500">* 아래 이미지는 참고용 대표 이미지이며, 원하시는 일본 전 차종 수배가 가능합니다.</p>
         </div>
 
         <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- 카드 1 -->
             <div class="boat-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col justify-between" data-cat="fishing" data-name="YAMAHA YFR-27EX 야마하">
                 <div>
-                    <div class="h-44 bg-slate-800 relative flex flex-col items-center justify-center text-white p-4 text-center">
-                        <span class="absolute top-2.5 left-2.5 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">🇯🇵 수배 대표모델</span>
-                        <span class="text-xs text-blue-300 font-bold">YAMAHA</span>
-                        <span class="text-lg font-black mt-0.5">YFR-27EX</span>
-                        <span class="text-[11px] text-slate-400 mt-2">실제 매물 사진 업데이트 예정</span>
+                    <div class="h-44 bg-slate-200 relative overflow-hidden">
+                        <img src="https://wikimedia.org" alt="낚시보트" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">🇯🇵 수배 대표모델</span>
                     </div>
                     <div class="p-4">
                         <div class="text-[11px] text-slate-400 mb-1">🇯🇵 일본 직수입 · 연안 낚시보트</div>
@@ -91,19 +95,17 @@
                     </div>
                 </div>
                 <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
-                    <button onclick="toggleLike(this)" class="border border-slate-200 hover:bg-slate-50 text-slate-500 text-xs font-bold px-3 py-2 rounded-lg transition">♡ 찜</button>
-                    <a href="#contact" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-center text-xs font-bold py-2 rounded-lg transition">구매대행 문의</a>
+                    <button onclick="toggleLike(this)" class="border border-slate-200 hover:bg-slate-50 text-slate-500 text-xs font-bold px-3 py-2 rounded-lg">♡ 찜</button>
+                    <a href="#contact" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-center text-xs font-bold py-2 rounded-lg">구매대행 문의</a>
                 </div>
             </div>
 
             <!-- 카드 2 -->
             <div class="boat-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col justify-between" data-cat="fishing" data-name="YANMAR FX27Z EX28C 얀마">
                 <div>
-                    <div class="h-44 bg-slate-900 relative flex flex-col items-center justify-center text-white p-4 text-center">
-                        <span class="absolute top-2.5 left-2.5 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">🇯🇵 수배 대표모델</span>
-                        <span class="text-xs text-cyan-300 font-bold">YANMAR</span>
-                        <span class="text-lg font-black mt-0.5">FX27Z / EX28C</span>
-                        <span class="text-[11px] text-slate-400 mt-2">실제 매물 사진 업데이트 예정</span>
+                    <div class="h-44 bg-slate-200 relative overflow-hidden">
+                        <img src="https://wikimedia.org" alt="디젤 보트" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">🇯🇵 수배 대표모델</span>
                     </div>
                     <div class="p-4">
                         <div class="text-[11px] text-slate-400 mb-1">🇯🇵 일본 직수입 · 디젤 피싱보트</div>
@@ -121,14 +123,13 @@
                     </div>
                 </div>
                 <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
-                    <button onclick="toggleLike(this)" class="border border-slate-200 hover:bg-slate-50 text-slate-500 text-xs font-bold px-3 py-2 rounded-lg transition">♡ 찜</button>
-                    <a href="#contact" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-center text-xs font-bold py-2 rounded-lg transition">구매대행 문의</a>
+                    <button onclick="toggleLike(this)" class="border border-slate-200 hover:bg-slate-50 text-slate-500 text-xs font-bold px-3 py-2 rounded-lg">♡ 찜</button>
+                    <a href="#contact" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-center text-xs font-bold py-2 rounded-lg">구매대행 문의</a>
                 </div>
             </div>
 
             <!-- 카드 3 -->
             <div class="boat-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col justify-between" data-cat="cruiser" data-name="YAMAHA FR-34 SR-XX 야마하 크루저">
                 <div>
-                    <div class="h-44 bg-blue-950 relative flex flex-col items-center justify-center text-white p-4 text-center">
-                        <span class="absolute top-2.5 left-2.5 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">🇯🇵 수배 대표모델</span>
-                        <span class="text-xs text-blue-300 font-bold">YAMAHA</span>
+                    <div class="h-44 bg-slate-200 relative overflow-hidden">
+                        <img src="https://wikimedia.org" alt="크루저 보트" class="w-full h-full object-cover">
