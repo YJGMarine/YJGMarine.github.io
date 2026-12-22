@@ -1,6 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YJG Marine | 일본 중고보트 직수입</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#090d16;color:#fff;padding:16px}
+button{cursor:pointer;border:none;border-radius:6px;padding:7px 12px;font-weight:700;font-size:12px}
+.b1{background:#1e293b;color:#fff;border:1px solid #334155}
+.b2{background:#0284c7;color:#fff}
+.b3{background:#059669;color:#fff}
+.nav,.box,.grid{max-width:960px;margin:0 auto 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid #1e293b}
+.brand{font-size:20px;color:#38bdf8;font-weight:900;cursor:pointer}
+.box{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal.on{display:flex}
+.mcard{background:#111827;border:1px solid #334155;border-radius:10px;width:100%;max-width:340px;padding:18px}
+input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:6px 0 10px}
+.hide{display:none!important}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.slink{display:block;background:#0f172a;border:1px solid #1e293b;padding:12px;border-radius:8px;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="nav">
+  <strong class="brand" onclick="resetHome()">YJG MARINE</strong>
+  <div>
+    <span id="admTag" class="hide" style="color:#38bdf8;font-size:13px;margin-right:6px">관리자</span>
+    <button id="btnL" class="b1" onclick="openM('mL')">로그인</button>
+    <button id="btnA" class="b3 hide" onclick="openM('mA')">+ 매물등록</button>
+    <button id="btnS" class="b1 hide" onclick="openM('mS')">계정설정</button>
+    <button id="btnO" class="b1 hide" onclick="logout()">로그아웃</button>
+  </div>
+</div>
+
+<div class="box" style="display:flex;gap:8px;flex-wrap:wrap">
+  <button id="c_all" class="b2" onclick="setC('all')">전체</button>
+  <button id="c_fishing" class="b1" onclick="setC('fishing')">낚시보트</button>
+  <button id="c_cruiser" class="b1" onclick="setC('cruiser')">레저·크루저</button>
+  <button id="c_engine" class="b1" onclick="setC('engine')">선외기·부품</button>
+</div>
+
+<div class="grid" id="list"></div>
+
+<div class="box">
+  <h4>일본 현지 실시간 중고보트 검색</h4>
+  <div class="sites">
+    <a href="https://boatsensor.jp" target="_blank" class="slink"><strong>보트 센서 ↗</strong></a>
+    <a href="https://chukotei.com" target="_blank" class="slink"><strong>중고정닷컴 ↗</strong></a>
+    <a href="https://boatworld.jp" target="_blank" class="slink"><strong>보트 월드 ↗</strong></a>
+  </div>
+</div>
+
+<div class="box">
+  <h4>수입 예상비용 계산기</h4>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:150px">
+    <button class="b2" onclick="calc()">계산</button>
+    <span id="res" style="align-self:center;color:#38bdf8;font-weight:700">0 만원</span>
+  </div>
+</div>
+
+<div class="modal" id="mL"><div class="mcard">
+  <h4>관리자 로그인</h4>
+  <input id="lId" placeholder="아이디 (기본: admin)">
+  <input type="password" id="lPw" placeholder="비밀번호 (기본: 1234)">
+  <button class="b2" style="width:100%" onclick="login()">로그인</button>
+  <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mL')">닫기</button>
+</div></div>
+
+<div class="modal" id="mA"><div class="mcard">
+  <h4>신규 매물 등록</h4>
+  <select id="aCat"><option value="fishing">낚시보트</option><option value="cruiser">레저·크루저</option><option value="engine">선외기·부품</option></select>
+  <input id="aTit" placeholder="보트 모델명">
+  <input id="aPrc" placeholder="가격 (예: ¥8,500,000)">
+  <input type="file" id="aImg" accept="image/*">
+  <button class="b3" style="width:100%" onclick="add()">등록</button>
+  <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mA')">닫기</button>
+</div></div>
+
+<div class="modal" id="mS"><div class="mcard">
+  <h4>관리자 계정 변경</h4>
+  <input id="nId" placeholder="새 관리자 아이디">
+  <input type="password" id="nPw" placeholder="새 관리자 비밀번호">
+  <button class="b2" style="width:100%" onclick="saveAdm()">저장</button>
+  <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mS')">닫기</button>
+</div></div>
 <script>
-var DB = "https://" + "yjg-marine-default-rtdb" + ".firebaseio.com";
-var items = [];
+var DB = "yjg-marine-default-rtdb.";
+var items = new Array();
 var adm = {id: "admin", pw: "1234"};
 var isAdm = sessionStorage.getItem("yjg_on") === "1";
 var cat = "all";
@@ -10,7 +102,7 @@ function closeM(x){ document.getElementById(x).classList.remove("on"); }
 
 function loadCloud(){
   fetch(DB + "/items.json").then(function(r){ return r.json(); }).then(function(data){
-    items = [];
+    items = new Array();
     if(data){
       Object.keys(data).forEach(function(k){
         var obj = data[k];
@@ -19,11 +111,10 @@ function loadCloud(){
       });
     }
     draw();
-  }).catch(function(e){ console.log(e); });
-
+  });
   fetch(DB + "/adm.json").then(function(r){ return r.json(); }).then(function(data){
     if(data && data.id && data.pw) adm = data;
-  }).catch(function(e){ console.log(e); });
+  });
 }
 
 function ui(){
@@ -114,12 +205,11 @@ function saveAdm(){
 
 function add(){
   var c = document.getElementById("aCat").value, t = document.getElementById("aTit").value, p = document.getElementById("aPrc").value;
-  var f = document.getElementById("aImg").files[0];
+  var f = document.getElementById("aImg").files.item(0);
   if(!t) return alert("보트 모델명을 입력하세요.");
   function sv(im){
     var item = {cat: c, t: t, p: p || "견적문의", i: im};
-    fetch(DB + "/items.json", {method: "POST", body: JSON.stringify(item)}).then(function(res){
-      if(!res.ok) return alert("저장 실패: Firebase 규칙 설정을 확인하세요.");
+    fetch(DB + "/items.json", {method: "POST", body: JSON.stringify(item)}).then(function(){
       closeM("mA"); loadCloud();
     });
   }
