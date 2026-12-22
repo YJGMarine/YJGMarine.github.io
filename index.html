@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YJG Marine | 일본 보트 직수입</title>
+<title>YJG Marine | 일본 보트 직수입 구매대행</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Malgun Gothic", sans-serif; }
   body { background: #090d16; color: #f8fafc; }
   button { cursor: pointer; border: none; background: none; font: inherit; }
   header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 14px 16px; position: sticky; top: 0; z-index: 10; }
@@ -15,18 +15,20 @@
   .b-dark { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
   .b-blue { background: #0284c7; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
   .b-green { background: #059669; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-  .cats { max-width: 1080px; margin: 12px auto 0; display: flex; gap: 14px; border-top: 1px solid #1e293b; padding-top: 10px; }
-  .cat { color: #94a3b8; font-size: 13px; font-weight: 700; }
-  .cat.on { color: #38bdf8; }
+  .cats { max-width: 1080px; margin: 12px auto 0; display: flex; gap: 16px; border-top: 1px solid #1e293b; padding-top: 10px; }
+  .cat { color: #94a3b8; font-size: 13px; font-weight: 700; padding-bottom: 4px; }
+  .cat.on { color: #38bdf8; border-bottom: 2px solid #38bdf8; }
   .main { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
   .hero { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 30px; }
   .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; overflow: hidden; }
-  .pic { height: 140px; background: #1e293b; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #38bdf8; position: relative; }
+  .pic { height: 145px; background: #1e293b; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #38bdf8; position: relative; }
   .pic img { width: 100%; height: 100%; object-fit: cover; }
   .del { position: absolute; top: 8px; right: 8px; background: #ef4444; color: #fff; font-size: 11px; padding: 3px 7px; border-radius: 4px; }
   .info { padding: 14px; }
   .box { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .site-a { display: block; background: #0f172a; border: 1px solid #1e293b; padding: 14px; border-radius: 8px; color: #f8fafc; text-decoration: none; }
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99; align-items: center; justify-content: center; padding: 16px; }
   .modal.show { display: flex; }
   .m-box { background: #111827; border: 1px solid #334155; border-radius: 12px; width: 100%; max-width: 380px; padding: 20px; }
@@ -49,7 +51,7 @@
     </div>
   </div>
   <div class="cats">
-    <button type="button" class="cat on" data-c="all">전체</button>
+    <button type="button" class="cat on" data-c="all">전체 매물</button>
     <button type="button" class="cat" data-c="fishing">낚시보트</button>
     <button type="button" class="cat" data-c="cruiser">레저·크루저</button>
     <button type="button" class="cat" data-c="engine">선외기·부품</button>
@@ -63,6 +65,15 @@
   </div>
 
   <div class="grid" id="list"></div>
+
+  <div class="box">
+    <h3 style="font-size:16px;">일본 현지 실시간 중고보트 검색 사이트</h3>
+    <div class="sites">
+      <a href="https://boatsensor.jp" target="_blank" class="site-a"><strong>보트 센서 (Boat Sensor) ↗</strong><p style="font-size:12px; color:#94a3b8; margin-top:4px;">일본 최대 중고보트 포털</p></a>
+      <a href="https://chukotei.com" target="_blank" class="site-a"><strong>중고정닷컴 (中古艇.com) ↗</strong><p style="font-size:12px; color:#94a3b8; margin-top:4px;">상세 사진 및 정비 이력</p></a>
+      <a href="https://boatworld.jp" target="_blank" class="site-a"><strong>보트 월드 (Boat World) ↗</strong><p style="font-size:12px; color:#94a3b8; margin-top:4px;">야마하 공식 네트워크</p></a>
+    </div>
+  </div>
 
   <div class="box">
     <h3 style="font-size:16px; margin-bottom:10px;">일본 보트 예상 수입비용 계산기</h3>
@@ -131,7 +142,7 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+window.addEventListener('DOMContentLoaded', function() {
   var defItems = new Array(
     { id: 1, cat: 'fishing', title: 'YAMAHA YFR-27EX', price: '¥8,500,000~ (수배가능)', img: '' },
     { id: 2, cat: 'fishing', title: 'YANMAR FX27Z', price: '¥9,500,000~ (수배가능)', img: '' },
@@ -141,7 +152,9 @@ document.addEventListener('DOMContentLoaded', function() {
   var items = JSON.parse(localStorage.getItem('yjg_items') || 'null') || defItems;
   var adm = JSON.parse(localStorage.getItem('yjg_adm') || 'null') || { id: 'admin', pw: '1234' };
   var user = JSON.parse(localStorage.getItem('yjg_usr') || 'null');
-  var curCat = 'all', smsCode = '', okSms = false;
+  var curCat = 'all';
+  var smsCode = '';
+  var okSms = false;
 
   function show(id) { document.getElementById(id).classList.add('show'); }
   function hide(id) { document.getElementById(id).classList.remove('show'); }
@@ -154,25 +167,3 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('openJoin').classList.toggle('hide', !!user);
     document.getElementById('openAdd').classList.toggle('hide', !isAdm);
     document.getElementById('openAdmin').classList.toggle('hide', !isAdm);
-    document.getElementById('doLogout').classList.toggle('hide', !user);
-    draw();
-  }
-
-  function draw() {
-    var box = document.getElementById('list');
-    box.innerHTML = '';
-    var isAdm = user && user.role === 'admin';
-    items.filter(function(x) { return curCat === 'all' || x.cat === curCat; }).forEach(function(x) {
-      var c = document.createElement('div'); c.className = 'card';
-      var p = document.createElement('div'); p.className = 'pic';
-      if (x.img) { var im = document.createElement('img'); im.src = x.img; p.appendChild(im); }
-      else { p.textContent = x.title; }
-      if (isAdm) {
-        var db = document.createElement('button'); db.className = 'del'; db.textContent = '삭제';
-        db.onclick = function() {
-          items = items.filter(function(i) { return i.id !== x.id; });
-          localStorage.setItem('yjg_items', JSON.stringify(items)); draw();
-        };
-        p.appendChild(db);
-      }
-      var inf = document.createElement('div'); inf.className = 'info';
