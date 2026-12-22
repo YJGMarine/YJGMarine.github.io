@@ -19,36 +19,49 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 11px;font-weight
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:12px;z-index:99}
 .modal.on{display:flex}
 .mcard,.dcard{background:#111827;border:1px solid #334155;border-radius:12px;width:100%;padding:16px;max-height:92vh;overflow-y:auto}
-.mcard{max-width:350px}.dcard{max-width:640px}
+.mcard{max-width:360px}.dcard{max-width:640px}
 .d-img{width:100%;max-height:380px;object-fit:contain;background:#090d16;border-radius:8px;cursor:zoom-in}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
 .thumbs img{width:56px;height:42px;object-fit:cover;border-radius:4px;border:2px solid transparent;cursor:pointer;flex-shrink:0}
 .thumbs img.on{border-color:#38bdf8}
-.d-desc{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;font-size:13px;color:#cbd5e1;white-space:pre-wrap;margin-top:8px}
-input,select,textarea{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:4px 0 8px}
+.d-desc{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;font-size:13px;color:#cbd5e1;white-space:pre-wrap;line-height:1.5;margin-top:8px}
+input,select,textarea{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:4px 0 8px;font-family:inherit}
 .hide{display:none!important}
 </style>
 </head>
 <body>
-<div class="nav"><strong class="brand" onclick="home()">YJG MARINE</strong><div><span id="tag" class="hide" style="color:#38bdf8;font-size:12px;margin-right:6px">관리자</span><button id="bL" class="b1" onclick="om('mL')">로그인</button><button id="bA" class="b3 hide" onclick="openAdd()">+ 매물등록</button><button id="bS" class="b1 hide" onclick="om('mS')">계정설정</button><button id="bO" class="b1 hide" onclick="out()">로그아웃</button></div></div>
+<div class="nav"><strong class="brand" onclick="home()">YJG MARINE</strong><div><span id="tag" class="hide" style="color:#38bdf8;font-size:12px;margin-right:6px">관리자</span><button id="bL" class="b1" onclick="om('mL')">로그인</button><button id="bA" class="b3 hide" onclick="openAdd()">+ 매물등록</button><button id="bN" class="b2 hide" onclick="openNotiSet()">공고설정</button><button id="bS" class="b1 hide" onclick="om('mS')">계정설정</button><button id="bO" class="b1 hide" onclick="out()">로그아웃</button></div></div>
 <div class="box" style="display:flex;gap:6px;flex-wrap:wrap"><button id="c_all" class="b2" onclick="sc('all')">전체</button><button id="c_fishing" class="b1" onclick="sc('fishing')">낚시보트</button><button id="c_cruiser" class="b1" onclick="sc('cruiser')">레저·크루저</button><button id="c_engine" class="b1" onclick="sc('engine')">선외기·부품</button></div>
 <div class="grid" id="list"></div>
 <div class="box"><h4>수입 예상비용 계산기</h4><div style="display:flex;gap:8px;margin-top:8px"><input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:140px"><button class="b2" onclick="calc()">계산</button><span id="res" style="align-self:center;color:#38bdf8;font-weight:700">0 만원</span></div></div>
+<div class="modal" id="mPop" style="z-index:105"><div class="mcard" style="border-color:#38bdf8"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:#0284c7;font-size:11px;padding:3px 8px;border-radius:4px">📢 공지사항</span><button class="b1" onclick="cm('mPop')">✕</button></div><h3 id="popTit" style="font-size:17px;margin-bottom:6px"></h3><div id="popTxt" class="d-desc" style="margin-top:0"></div><div style="display:flex;gap:6px;margin-top:12px"><button class="b1" style="flex:1" onclick="hideToday()">오늘 하루 보지 않기</button><button class="b2" style="flex:1" onclick="cm('mPop')">닫기</button></div></div></div>
+<div class="modal" id="mN"><div class="mcard"><h4>📢 접속 공고창 설정</h4><select id="nUse"><option value="on">공고창 켜기 (접속 시 자동 표시)</option><option value="off">공고창 끄기 (숨김)</option></select><input id="nTit" placeholder="공고 제목 (예: 일본 현지 출장 및 휴무 안내)"><textarea id="nTxt" rows="5" placeholder="공고 내용을 입력하세요."></textarea><button class="b2" style="width:100%" onclick="svNoti()">공고 저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mN')">닫기</button></div></div>
 <div class="modal" id="mD" onclick="if(event.target===this)cm('mD')"><div class="dcard"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="background:#0284c7;font-size:11px;padding:3px 8px;border-radius:4px">상세정보</span><button class="b1" onclick="cm('mD')">✕ 닫기</button></div><img id="dImg" class="d-img" onclick="zm()"><div id="dThumbs" class="thumbs"></div><h2 id="dTit" style="font-size:18px;margin-top:4px"></h2><div id="dPrc" style="font-size:16px;font-weight:800;color:#38bdf8;margin-top:4px"></div><div id="dDesc" class="d-desc"></div></div></div>
 <div class="modal" id="mZ" onclick="cm('mZ')" style="z-index:110;background:rgba(0,0,0,.95)"><img id="zImg" style="max-width:96vw;max-height:94vh;object-fit:contain"></div>
 <div class="modal" id="mL"><div class="mcard"><h4>관리자 로그인</h4><input id="lId" placeholder="아이디 (기본: admin)"><input type="password" id="lPw" placeholder="비밀번호 (기본: 1234)"><button class="b2" style="width:100%" onclick="inAdm()">로그인</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mL')">닫기</button></div></div>
 <div class="modal" id="mA"><div class="mcard"><h4>매물 등록</h4><select id="aCat"><option value="fishing">낚시보트</option><option value="cruiser">레저·크루저</option><option value="engine">선외기·부품</option></select><input id="aTit" placeholder="모델명"><input id="aPrc" placeholder="가격 (예: ¥8,500,000)"><textarea id="aDesc" rows="3" placeholder="상세 설명"></textarea><input type="file" id="aImg" accept="image/*" multiple onchange="pickFiles(this)"><div id="pCnt" style="font-size:12px;color:#38bdf8;margin-bottom:6px">선택된 사진: 0장 (여러 번 추가 가능)</div><div id="pBox" class="thumbs"></div><button id="btnSv" class="b3" style="width:100%" onclick="add()">등록</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mA')">닫기</button></div></div>
 <div class="modal" id="mS"><div class="mcard"><h4>계정 변경</h4><input id="nId" placeholder="새 아이디"><input type="password" id="nPw" placeholder="새 비밀번호"><button class="b2" style="width:100%" onclick="svAdm()">저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mS')">닫기</button></div></div>
 <script>
-var DB="https:"+"//"+"yjg-marine-default-rtdb"+".firebaseio.com",items=new Array(),adm={id:"admin",pw:"1234"},on=sessionStorage.getItem("yjg_on")==="1",cat="all",buf=new Array();
+var DB="https:"+"//"+"yjg-marine-default-rtdb"+".firebaseio.com",items=new Array(),adm={id:"admin",pw:"1234"},noti={use:"off",t:"",d:"",v:0},on=sessionStorage.getItem("yjg_on")==="1",cat="all",buf=new Array();
 function om(x){document.getElementById(x).classList.add("on")}
 function cm(x){document.getElementById(x).classList.remove("on")}
 function openAdd(){buf=new Array();document.getElementById("pCnt").textContent="선택된 사진: 0장 (여러 번 추가 가능)";document.getElementById("pBox").innerHTML="";om("mA")}
+function openNotiSet(){document.getElementById("nUse").value=noti.use||"off";document.getElementById("nTit").value=noti.t||"";document.getElementById("nTxt").value=noti.d||"";om("mN")}
 function load(){
   fetch(DB+"/items.json").then(function(r){return r.json()}).then(function(d){items=new Array();if(d){Object.keys(d).forEach(function(k){var o=d.valueOf()[k];o.key=k;items.unshift(o)})}draw()});
   fetch(DB+"/adm.json").then(function(r){return r.json()}).then(function(d){if(d&&d.id&&d.pw)adm=d});
+  fetch(DB+"/noti.json").then(function(r){return r.json()}).then(function(d){
+    if(d){noti=d;var skip=localStorage.getItem("yjg_skip");if(noti.use==="on"&&noti.t&&skip!==String(noti.v)){document.getElementById("popTit").textContent=noti.t;document.getElementById("popTxt").textContent=noti.d||"";om("mPop")}}
+  });
 }
-function ui(){document.getElementById("tag").classList.toggle("hide",!on);document.getElementById("bL").classList.toggle("hide",on);document.getElementById("bA").classList.toggle("hide",!on);document.getElementById("bS").classList.toggle("hide",!on);document.getElementById("bO").classList.toggle("hide",!on);draw()}
+function hideToday(){localStorage.setItem("yjg_skip",String(noti.v));cm("mPop")}
+function svNoti(){
+  var u=document.getElementById("nUse").value,t=document.getElementById("nTit").value,d=document.getElementById("nTxt").value;
+  if(u==="on"&&!t)return alert("공고 제목을 입력하세요.");
+  noti={use:u,t:t,d:d,v:Date.now()};
+  fetch(DB+"/noti.json",{method:"PUT",body:JSON.stringify(noti)}).then(function(){alert("공고 설정이 저장되었습니다.");cm("mN")});
+}
+function ui(){document.getElementById("tag").classList.toggle("hide",!on);document.getElementById("bL").classList.toggle("hide",on);document.getElementById("bA").classList.toggle("hide",!on);document.getElementById("bN").classList.toggle("hide",!on);document.getElementById("bS").classList.toggle("hide",!on);document.getElementById("bO").classList.toggle("hide",!on);draw()}
 function det(x){
   document.getElementById("dTit").textContent=x.t;document.getElementById("dPrc").textContent=x.p;document.getElementById("dDesc").textContent=x.d||"상세 문의 바랍니다.";
   var img=document.getElementById("dImg"),tb=document.getElementById("dThumbs");tb.innerHTML="";var imgs=x.imgs||(x.i?new Array(x.i):new Array());
@@ -71,7 +84,7 @@ function draw(){
   });
 }
 function sc(c){cat=c;document.getElementById("c_all").className=c==="all"?"b2":"b1";document.getElementById("c_fishing").className=c==="fishing"?"b2":"b1";document.getElementById("c_cruiser").className=c==="cruiser"?"b2":"b1";document.getElementById("c_engine").className=c==="engine"?"b2":"b1";draw()}
-function home(){sc("all");document.getElementById("jpy").value="";document.getElementById("res").textContent="0 만원";cm("mL");cm("mA");cm("mS");cm("mD");cm("mZ");window.scrollTo(0,0)}
+function home(){sc("all");document.getElementById("jpy").value="";document.getElementById("res").textContent="0 만원";cm("mL");cm("mA");cm("mS");cm("mD");cm("mZ");cm("mN");cm("mPop");window.scrollTo(0,0)}
 function calc(){var v=parseFloat(document.getElementById("jpy").value);if(v)document.getElementById("res").textContent=Math.round(v*9.2*1.188).toLocaleString()+" 만원"}
 function inAdm(){if(document.getElementById("lId").value===adm.id&&document.getElementById("lPw").value===adm.pw){on=true;sessionStorage.setItem("yjg_on","1");cm("mL");ui()}else alert("정보 불일치")}
 function out(){on=false;sessionStorage.removeItem("yjg_on");ui()}
