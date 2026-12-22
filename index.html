@@ -9,7 +9,7 @@
 body{background:#090d16;color:#fff;padding:14px}
 button{cursor:pointer;border:none;border-radius:6px;padding:7px 11px;font-weight:700;font-size:12px}
 .b1{background:#1e293b;color:#fff;border:1px solid #334155}.b2{background:#0284c7;color:#fff}.b3{background:#059669;color:#fff}.bk{background:#fee500;color:#191919}
-.nav,.box,.grid,.intro-box{max-width:960px;margin:0 auto 12px}
+.nav,.box,.grid,.intro-box,.foot{max-width:960px;margin:0 auto 12px}
 .nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #1e293b;flex-wrap:wrap;gap:6px}
 .brand{font-size:20px;color:#38bdf8;font-weight:900;cursor:pointer}
 .intro-box{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid #1e3a8a;border-radius:10px;padding:16px}
@@ -19,6 +19,8 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 11px;font-weight
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px;cursor:pointer;position:relative}
 .cnt{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.8);color:#38bdf8;font-size:11px;padding:2px 6px;border-radius:4px}
+.foot{border-top:1px solid #1e293b;padding:18px 8px 6px;margin-top:20px;font-size:12px;color:#94a3b8;line-height:1.7}
+.foot strong{color:#f8fafc;font-size:13px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:12px;z-index:99}
 .modal.on{display:flex}
 .mcard,.dcard{background:#111827;border:1px solid #334155;border-radius:12px;width:100%;padding:16px;max-height:92vh;overflow-y:auto}
@@ -41,22 +43,38 @@ label{font-size:11px;color:#94a3b8;display:block;margin-top:4px}
 <div class="box" style="display:flex;gap:6px;flex-wrap:wrap"><button id="c_all" class="b2" onclick="sc('all')">전체</button><button id="c_fishing" class="b1" onclick="sc('fishing')">낚시보트</button><button id="c_cruiser" class="b1" onclick="sc('cruiser')">레저·크루저</button><button id="c_engine" class="b1" onclick="sc('engine')">선외기·부품</button></div>
 <div class="grid" id="list"></div>
 <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><h4>수입 예상비용 계산기 <span style="font-size:12px;color:#94a3b8;font-weight:400">(순수 배가격만 · 관·부가세, 현지·한국 운송비 별도)</span></h4><span id="rateTxt" style="font-size:11px;color:#38bdf8">기준환율: 100엔 = 920원</span></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:140px"><button class="b2" onclick="calc()">계산</button><span id="res" style="align-self:center;color:#38bdf8;font-weight:700">0 만원 (순수 배가격만 · 관·부가세, 현지·한국 운송비 별도)</span></div></div>
-<div class="modal" id="mI"><div class="mcard"><h4>🏢 업체 소개글 작성·수정</h4><label>업체 소개 제목</label><input id="iTit" placeholder="예: YJG MARINE 일본 중고보트 직수입 전문"><label>업체 소개 내용</label><textarea id="iTxt" rows="6" placeholder="업체 소개, 직수입 절차, 상담 안내 등을 자유롭게 작성하세요. (내용을 비우고 저장하면 숨겨집니다)"></textarea><button class="b2" style="width:100%" onclick="svIntro()">업체소개 저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mI')">닫기</button></div></div>
+
+<footer class="foot">
+  <div><strong id="fName">YJG MARINE</strong> | 일본 중고보트 직수입 구매대행</div>
+  <div id="fBiz" style="margin-top:2px"></div>
+  <div id="fContact" style="margin-top:2px"></div>
+  <div style="margin-top:6px;font-size:11px;color:#64748b">© YJG MARINE. All rights reserved.</div>
+</footer>
+
+<div class="modal" id="mI"><div class="mcard"><h4>🏢 업체 소개글 작성·수정</h4><label>업체 소개 제목</label><input id="iTit" placeholder="예: YJG MARINE 일본 중고보트 직수입 전문"><label>업체 소개 내용</label><textarea id="iTxt" rows="6" placeholder="업체 소개, 직수입 절차, 상담 안내 등을 자유롭게 작성하세요."></textarea><button class="b2" style="width:100%" onclick="svIntro()">업체소개 저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mI')">닫기</button></div></div>
 <div class="modal" id="mPop" style="z-index:105"><div class="mcard" style="border-color:#38bdf8"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:#0284c7;font-size:11px;padding:3px 8px;border-radius:4px">📢 공지사항</span><button class="b1" onclick="cm('mPop')">✕</button></div><h3 id="popTit" style="font-size:17px;margin-bottom:6px"></h3><div id="popTxt" class="d-desc" style="margin-top:0"></div><div style="display:flex;gap:6px;margin-top:12px"><button class="b1" style="flex:1" onclick="hideToday()">오늘 하루 보지 않기</button><button class="b2" style="flex:1" onclick="cm('mPop')">닫기</button></div></div></div>
 <div class="modal" id="mN"><div class="mcard"><h4>📢 접속 공고창 설정</h4><select id="nUse"><option value="on">공고창 켜기 (접속 시 자동 표시)</option><option value="off">공고창 끄기 (숨김)</option></select><input id="nTit" placeholder="공고 제목"><textarea id="nTxt" rows="5" placeholder="공고 내용"></textarea><button class="b2" style="width:100%" onclick="svNoti()">공고 저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mN')">닫기</button></div></div>
 <div class="modal" id="mD" onclick="if(event.target===this)cm('mD')"><div class="dcard"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="background:#0284c7;font-size:11px;padding:3px 8px;border-radius:4px">상세정보</span><button class="b1" onclick="cm('mD')">✕ 닫기</button></div><img id="dImg" class="d-img" onclick="zm()"><div id="dThumbs" class="thumbs"></div><h2 id="dTit" style="font-size:18px;margin-top:4px"></h2><div id="dPrc" style="font-size:16px;font-weight:800;color:#38bdf8;margin-top:4px"></div><div id="dDesc" class="d-desc"></div><div style="display:flex;gap:8px;margin-top:14px"><button class="b3" style="flex:1;padding:11px;font-size:13px" onclick="callTel()">📞 전화 문의하기</button><button class="bk" style="flex:1;padding:11px;font-size:13px" onclick="goKakao()">💬 카카오톡 상담</button></div></div></div>
 <div class="modal" id="mZ" onclick="cm('mZ')" style="z-index:110;background:rgba(0,0,0,.95)"><img id="zImg" style="max-width:96vw;max-height:94vh;object-fit:contain"></div>
 <div class="modal" id="mL"><div class="mcard"><h4>관리자 로그인</h4><input id="lId" placeholder="아이디 (기본: admin)"><input type="password" id="lPw" placeholder="비밀번호 (기본: 1234)"><button class="b2" style="width:100%" onclick="inAdm()">로그인</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mL')">닫기</button></div></div>
 <div class="modal" id="mA"><div class="mcard"><h4>매물 등록</h4><select id="aCat"><option value="fishing">낚시보트</option><option value="cruiser">레저·크루저</option><option value="engine">선외기·부품</option></select><input id="aTit" placeholder="모델명"><input id="aPrc" placeholder="가격 (예: ¥8,500,000)"><textarea id="aDesc" rows="3" placeholder="상세 설명"></textarea><input type="file" id="aImg" accept="image/*" multiple onchange="pickFiles(this)"><div id="pCnt" style="font-size:12px;color:#38bdf8;margin-bottom:6px">선택된 사진: 0장 (여러 번 추가 가능)</div><div id="pBox" class="thumbs"></div><button id="btnSv" class="b3" style="width:100%" onclick="add()">등록</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mA')">닫기</button></div></div>
-<div class="modal" id="mS"><div class="mcard"><h4>⚙️ 환율 · 연락처 · 계정 설정</h4><label>적용 환율 (100엔당 원화, 예: 920)</label><input type="number" id="nRate" placeholder="920"><label>상담 전화번호 (예: 010-1234-5678)</label><input type="tel" id="nTel" placeholder="010-0000-0000"><label>카카오톡 오픈채팅 주소</label><input id="nKakao" placeholder="카카오톡 상담 링크 입력"><hr style="border:0;border-top:1px solid #334155;margin:10px 0"><label>새 관리자 아이디 (변경 시 입력)</label><input id="nId" placeholder="새 아이디"><label>새 관리자 비밀번호 (변경 시 입력)</label><input type="password" id="nPw" placeholder="새 비밀번호"><button class="b2" style="width:100%" onclick="svSet()">전체 설정 저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mS')">닫기</button></div></div>
+<div class="modal" id="mS"><div class="mcard"><h4>⚙️ 환율 · 사업자 · 계정 설정</h4><label>적용 환율 (100엔당 원화, 예: 920)</label><input type="number" id="nRate" placeholder="920"><label>상담 전화번호 (예: 010-1234-5678)</label><input type="tel" id="nTel" placeholder="010-0000-0000"><label>카카오톡 오픈채팅 주소</label><input id="nKakao" placeholder="카카오톡 상담 링크 입력"><label>하단 사업자 정보 (예: 대표: 홍길동 | 사업자번호: 000-00-00000 | 주소: 전북 군산시...)</label><input id="nBiz" placeholder="상호 · 대표자 · 사업자번호 · 주소"><label>이메일 주소</label><input id="nMail" placeholder="예: yjgmarine@naver.com"><hr style="border:0;border-top:1px solid #334155;margin:10px 0"><label>새 관리자 아이디 (변경 시 입력)</label><input id="nId" placeholder="새 아이디"><label>새 관리자 비밀번호 (변경 시 입력)</label><input type="password" id="nPw" placeholder="새 비밀번호"><button class="b2" style="width:100%" onclick="svSet()">전체 설정 저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mS')">닫기</button></div></div>
 <script>
-var DB="https:"+"//"+"yjg-marine-default-rtdb"+".firebaseio.com",items=new Array(),adm={id:"admin",pw:"1234"},cfg={rate:920,tel:"",kakao:""},noti={use:"off",t:"",d:"",v:0},intro={t:"",d:""},on=sessionStorage.getItem("yjg_on")==="1",cat="all",buf=new Array();
+var DB="https:"+"//"+"yjg-marine-default-rtdb"+".firebaseio.com",items=new Array(),adm={id:"admin",pw:"1234"},cfg={rate:920,tel:"",kakao:"",biz:"",mail:""},noti={use:"off",t:"",d:"",v:0},intro={t:"",d:""},on=sessionStorage.getItem("yjg_on")==="1",cat="all",buf=new Array();
 function om(x){document.getElementById(x).classList.add("on")}
 function cm(x){document.getElementById(x).classList.remove("on")}
 function openAdd(){buf=new Array();document.getElementById("pCnt").textContent="선택된 사진: 0장 (여러 번 추가 가능)";document.getElementById("pBox").innerHTML="";om("mA")}
 function openIntroSet(){document.getElementById("iTit").value=intro.t||"";document.getElementById("iTxt").value=intro.d||"";om("mI")}
 function openNotiSet(){document.getElementById("nUse").value=noti.use||"off";document.getElementById("nTit").value=noti.t||"";document.getElementById("nTxt").value=noti.d||"";om("mN")}
-function openSet(){document.getElementById("nRate").value=cfg.rate||920;document.getElementById("nTel").value=cfg.tel||"";document.getElementById("nKakao").value=cfg.kakao||"";document.getElementById("nId").value="";document.getElementById("nPw").value="";om("mS")}
+function openSet(){document.getElementById("nRate").value=cfg.rate||920;document.getElementById("nTel").value=cfg.tel||"";document.getElementById("nKakao").value=cfg.kakao||"";document.getElementById("nBiz").value=cfg.biz||"";document.getElementById("nMail").value=cfg.mail||"";document.getElementById("nId").value="";document.getElementById("nPw").value="";om("mS")}
+function drawCfg(){
+  document.getElementById("rateTxt").textContent="기준환율: 100엔 = "+(cfg.rate||920)+"원";
+  document.getElementById("fBiz").textContent=cfg.biz||"";
+  var cs=new Array();
+  if(cfg.tel)cs.push("상담전화: "+cfg.tel);
+  if(cfg.mail)cs.push("이메일: "+cfg.mail);
+  document.getElementById("fContact").textContent=cs.join("  |  ");
+}
 function drawIntro(){
   var box=document.getElementById("introBox");
   if(intro&&(intro.t||intro.d)){document.getElementById("introTit").textContent=intro.t||"";document.getElementById("introTxt").textContent=intro.d||"";box.classList.remove("hide")}
@@ -65,7 +83,7 @@ function drawIntro(){
 function load(){
   fetch(DB+"/items.json").then(function(r){return r.json()}).then(function(d){items=new Array();if(d){Object.keys(d).forEach(function(k){var o=d.valueOf()[k];o.key=k;items.unshift(o)})}draw()});
   fetch(DB+"/adm.json").then(function(r){return r.json()}).then(function(d){if(d&&d.id&&d.pw)adm=d});
-  fetch(DB+"/cfg.json").then(function(r){return r.json()}).then(function(d){if(d){cfg=d;document.getElementById("rateTxt").textContent="기준환율: 100엔 = "+(cfg.rate||920)+"원"}});
+  fetch(DB+"/cfg.json").then(function(r){return r.json()}).then(function(d){if(d){cfg=d;drawCfg()}});
   fetch(DB+"/intro.json").then(function(r){return r.json()}).then(function(d){if(d){intro=d;drawIntro()}});
   fetch(DB+"/noti.json").then(function(r){return r.json()}).then(function(d){
     if(d){noti=d;var skip=localStorage.getItem("yjg_skip");if(noti.use==="on"&&noti.t&&skip!==String(noti.v)){document.getElementById("popTit").textContent=noti.t;document.getElementById("popTxt").textContent=noti.d||"";om("mPop")}}
@@ -113,11 +131,12 @@ function inAdm(){if(document.getElementById("lId").value===adm.id&&document.getE
 function out(){on=false;sessionStorage.removeItem("yjg_on");ui()}
 function svSet(){
   var rt=parseFloat(document.getElementById("nRate").value)||920,tl=document.getElementById("nTel").value.trim(),kk=document.getElementById("nKakao").value.trim();
+  var bz=document.getElementById("nBiz").value.trim(),ml=document.getElementById("nMail").value.trim();
   var i=document.getElementById("nId").value.trim(),p=document.getElementById("nPw").value.trim();
-  cfg={rate:rt,tel:tl,kakao:kk};
+  cfg={rate:rt,tel:tl,kakao:kk,biz:bz,mail:ml};
   var reqs=new Array(fetch(DB+"/cfg.json",{method:"PUT",body:JSON.stringify(cfg)}));
   if(i&&p){adm={id:i,pw:p};reqs.push(fetch(DB+"/adm.json",{method:"PUT",body:JSON.stringify(adm)}))}
-  Promise.all(reqs).then(function(){document.getElementById("rateTxt").textContent="기준환율: 100엔 = "+cfg.rate+"원";alert("설정이 저장되었습니다.");cm("mS")});
+  Promise.all(reqs).then(function(){drawCfg();alert("설정이 저장되었습니다.");cm("mS")});
 }
 function shrink(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var cv=document.createElement("canvas"),w=im.width,h=im.height;if(w>700){h=Math.round(h*700/w);w=700}cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",0.6))};im.src=e.target.result};r.readAsDataURL(f)})}
 function pickFiles(inp){
