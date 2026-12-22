@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YJG Marine</title>
+<title>YJG Marine | 일본 중고보트 직수입</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#090d16;color:#fff;padding:16px}
@@ -15,59 +15,61 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 12px;font-weight
 .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid #1e293b}
 .box{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;position:relative}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px}
+.card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px;z-index:99}
 .modal.on{display:flex}
 .mcard{background:#111827;border:1px solid #334155;border-radius:10px;width:100%;max-width:340px;padding:18px}
 input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:6px 0 10px}
 .hide{display:none!important}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.slink{display:block;background:#0f172a;border:1px solid #1e293b;padding:12px;border-radius:8px;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="nav">
   <strong style="font-size:20px;color:#38bdf8">YJG MARINE</strong>
   <div>
-    <span id="uTxt" class="hide" style="color:#38bdf8;font-size:13px;margin-right:6px"></span>
-    <button id="btnL" class="b1" onclick="openM('mL')">로그인</button>
-    <button id="btnJ" class="b1" onclick="openM('mJ')">회원가입</button>
+    <span id="admTag" class="hide" style="color:#38bdf8;font-size:13px;margin-right:6px">관리자 모드</span>
+    <button id="btnL" class="b1" onclick="openM('mL')">관리자 로그인</button>
     <button id="btnA" class="b3 hide" onclick="openM('mA')">+ 매물등록</button>
-    <button id="btnS" class="b1 hide" onclick="openM('mS')">관리자수정</button>
+    <button id="btnS" class="b1 hide" onclick="openM('mS')">계정설정</button>
     <button id="btnO" class="b1 hide" onclick="logout()">로그아웃</button>
   </div>
 </div>
+
 <div class="box" style="display:flex;gap:8px;flex-wrap:wrap">
-  <button class="b2" onclick="setC('all')">전체</button>
+  <button class="b2" onclick="setC('all')">전체 매물</button>
   <button class="b1" onclick="setC('fishing')">낚시보트</button>
   <button class="b1" onclick="setC('cruiser')">레저·크루저</button>
   <button class="b1" onclick="setC('engine')">선외기·부품</button>
 </div>
+
 <div class="grid" id="list"></div>
+
+<div class="box">
+  <h4>일본 현지 실시간 중고보트 검색</h4>
+  <div class="sites">
+    <a href="https://boatsensor.jp" target="_blank" class="slink"><strong>보트 센서 ↗</strong><p style="font-size:12px;color:#94a3b8;margin-top:4px">일본 최대 중고보트 포털</p></a>
+    <a href="https://chukotei.com" target="_blank" class="slink"><strong>중고정닷컴 ↗</strong><p style="font-size:12px;color:#94a3b8;margin-top:4px">상세 사진 및 정비 이력</p></a>
+    <a href="https://boatworld.jp" target="_blank" class="slink"><strong>보트 월드 ↗</strong><p style="font-size:12px;color:#94a3b8;margin-top:4px">야마하 공식 네트워크</p></a>
+  </div>
+</div>
+
 <div class="box">
   <h4>일본 보트 수입 예상비용 계산기</h4>
-  <div style="display:flex;gap:8px;margin-top:8px">
-    <input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:160px">
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+    <input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:150px">
     <button class="b2" onclick="calc()">계산하기</button>
     <span id="res" style="align-self:center;color:#38bdf8;font-weight:700">0 만원</span>
   </div>
 </div>
 
 <div class="modal" id="mL"><div class="mcard">
-  <h4>로그인</h4>
-  <button style="width:100%;background:#fee500;color:#000;margin:8px 0" onclick="kakao()">카카오 인증 로그인</button>
-  <input id="lId" placeholder="아이디 (기본: admin)">
+  <h4>관리자 로그인</h4>
+  <input id="lId" placeholder="관리자 아이디 (기본: admin)">
   <input type="password" id="lPw" placeholder="비밀번호 (기본: 1234)">
   <button class="b2" style="width:100%" onclick="login()">로그인</button>
   <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mL')">닫기</button>
-</div></div>
-
-<div class="modal" id="mJ"><div class="mcard">
-  <h4>본인인증 회원가입</h4>
-  <input id="jName" placeholder="실명">
-  <div style="display:flex;gap:4px"><input id="jPh" placeholder="휴대폰번호"><button class="b1" style="margin:6px 0 10px;white-space:nowrap" onclick="sms()">인증발송</button></div>
-  <div id="smsDiv" class="hide" style="display:flex;gap:4px"><input id="jCode" placeholder="인증번호"><button class="b2" style="margin:6px 0 10px;white-space:nowrap" onclick="chk()">확인</button></div>
-  <input id="jId" placeholder="아이디"><input type="password" id="jPw" placeholder="비밀번호">
-  <button class="b2" style="width:100%" onclick="join()">가입완료</button>
-  <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mJ')">닫기</button>
 </div></div>
 
 <div class="modal" id="mA"><div class="mcard">
@@ -94,28 +96,24 @@ var items = JSON.parse(localStorage.getItem('yjg_i') || 'null') || new Array(
   {id:2, cat:'cruiser', t:'YAMAHA SR-XX', p:'¥5,500,000~', i:''}
 );
 var adm = JSON.parse(localStorage.getItem('yjg_a') || 'null') || {id:'admin', pw:'1234'};
-var usr = JSON.parse(localStorage.getItem('yjg_u') || 'null');
-var cat = 'all', code = '', ok = false;
+var isAdm = sessionStorage.getItem('yjg_on') === '1';
+var cat = 'all';
 
 function openM(x){ document.getElementById(x).classList.add('on'); }
 function closeM(x){ document.getElementById(x).classList.remove('on'); }
 
 function ui(){
-  var a = usr && usr.r === 'admin';
-  document.getElementById('uTxt').textContent = usr ? usr.n : '';
-  document.getElementById('uTxt').classList.toggle('hide', !usr);
-  document.getElementById('btnL').classList.toggle('hide', !!usr);
-  document.getElementById('btnJ').classList.toggle('hide', !!usr);
-  document.getElementById('btnA').classList.toggle('hide', !a);
-  document.getElementById('btnS').classList.toggle('hide', !a);
-  document.getElementById('btnO').classList.toggle('hide', !usr);
+  document.getElementById('admTag').classList.toggle('hide', !isAdm);
+  document.getElementById('btnL').classList.toggle('hide', isAdm);
+  document.getElementById('btnA').classList.toggle('hide', !isAdm);
+  document.getElementById('btnS').classList.toggle('hide', !isAdm);
+  document.getElementById('btnO').classList.toggle('hide', !isAdm);
   draw();
 }
 
 function draw(){
   var b = document.getElementById('list');
   b.innerHTML = '';
-  var a = usr && usr.r === 'admin';
   items.filter(function(x){ return cat === 'all' || x.cat === cat; }).forEach(function(x){
     var d = document.createElement('div');
     d.className = 'card';
@@ -128,7 +126,7 @@ function draw(){
     var h = document.createElement('div');
     h.innerHTML = '<strong>' + x.t + '</strong><p style="color:#38bdf8;font-size:13px;margin-top:4px">' + x.p + '</p>';
     d.appendChild(h);
-    if(a){
+    if(isAdm){
       var del = document.createElement('button');
       del.textContent = '삭제';
       del.style.cssText = 'background:#ef4444;color:#fff;margin-top:8px;padding:4px 8px;font-size:11px';
@@ -149,55 +147,26 @@ function calc(){
   if(!v) return alert('엔화 금액 입력');
   document.getElementById('res').textContent = Math.round(v * 9.2 * 1.188).toLocaleString() + ' 만원';
 }
-function kakao(){
-  var n = prompt('카카오 닉네임:', '카카오회원');
-  if(!n) return;
-  usr = {n: n + '(카카오)', r: 'user'};
-  localStorage.setItem('yjg_u', JSON.stringify(usr));
-  closeM('mL'); ui();
-}
-function sms(){
-  if(document.getElementById('jPh').value.length < 10) return alert('휴대폰 번호 입력');
-  code = String(Math.floor(100000 + Math.random() * 900000));
-  document.getElementById('smsDiv').classList.remove('hide');
-  alert('인증번호: ' + code);
-}
-function chk(){
-  if(document.getElementById('jCode').value === code){ ok = true; alert('인증완료'); }
-  else alert('불일치');
-}
-function join(){
-  var n = document.getElementById('jName').value, i = document.getElementById('jId').value, p = document.getElementById('jPw').value;
-  if(!n || !i || !p || !ok) return alert('입력 및 본인인증 필요');
-  var u = JSON.parse(localStorage.getItem('yjg_us') || 'null') || new Array();
-  u.push({n: n, id: i, pw: p, r: 'user'});
-  localStorage.setItem('yjg_us', JSON.stringify(u));
-  alert('가입완료'); closeM('mJ'); openM('mL');
-}
 function login(){
   var i = document.getElementById('lId').value, p = document.getElementById('lPw').value;
   if(i === adm.id && p === adm.pw){
-    usr = {n: '관리자', r: 'admin'};
-    localStorage.setItem('yjg_u', JSON.stringify(usr));
-    closeM('mL'); ui(); return;
-  }
-  var u = JSON.parse(localStorage.getItem('yjg_us') || 'null') || new Array();
-  var f = u.find(function(z){ return z.id === i && z.pw === p; });
-  if(f){ usr = f; localStorage.setItem('yjg_u', JSON.stringify(usr)); closeM('mL'); ui(); }
-  else alert('정보 불일치');
+    isAdm = true;
+    sessionStorage.setItem('yjg_on', '1');
+    closeM('mL'); ui();
+  } else alert('관리자 정보가 일치하지 않습니다.');
 }
-function logout(){ usr = null; localStorage.removeItem('yjg_u'); ui(); }
+function logout(){ isAdm = false; sessionStorage.removeItem('yjg_on'); ui(); }
 function saveAdm(){
   var i = document.getElementById('nId').value, p = document.getElementById('nPw').value;
-  if(!i || !p) return alert('아이디/비번 입력');
+  if(!i || !p) return alert('아이디와 비밀번호를 입력하세요.');
   adm = {id: i, pw: p};
   localStorage.setItem('yjg_a', JSON.stringify(adm));
-  alert('변경완료'); closeM('mS');
+  alert('관리자 계정이 변경되었습니다.'); closeM('mS');
 }
 function add(){
   var c = document.getElementById('aCat').value, t = document.getElementById('aTit').value, p = document.getElementById('aPrc').value;
   var f = document.getElementById('aImg').files.item(0);
-  if(!t) return alert('모델명 입력');
+  if(!t) return alert('모델명을 입력하세요.');
   function sv(im){
     items.unshift({id: Date.now(), cat: c, t: t, p: p || '견적문의', i: im});
     localStorage.setItem('yjg_i', JSON.stringify(items));
