@@ -15,11 +15,11 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 11px;font-weight
 .box{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px;cursor:pointer;position:relative}
-.cnt{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.75);color:#38bdf8;font-size:11px;padding:2px 6px;border-radius:4px}
+.cnt{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.8);color:#38bdf8;font-size:11px;padding:2px 6px;border-radius:4px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:12px;z-index:99}
 .modal.on{display:flex}
 .mcard,.dcard{background:#111827;border:1px solid #334155;border-radius:12px;width:100%;padding:16px;max-height:92vh;overflow-y:auto}
-.mcard{max-width:340px}.dcard{max-width:640px}
+.mcard{max-width:350px}.dcard{max-width:640px}
 .d-img{width:100%;max-height:380px;object-fit:contain;background:#090d16;border-radius:8px;cursor:zoom-in}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
 .thumbs img{width:56px;height:42px;object-fit:cover;border-radius:4px;border:2px solid transparent;cursor:pointer;flex-shrink:0}
@@ -30,19 +30,20 @@ input,select,textarea{width:100%;background:#1e293b;border:1px solid #334155;col
 </style>
 </head>
 <body>
-<div class="nav"><strong class="brand" onclick="home()">YJG MARINE</strong><div><span id="tag" class="hide" style="color:#38bdf8;font-size:12px;margin-right:6px">관리자</span><button id="bL" class="b1" onclick="om('mL')">로그인</button><button id="bA" class="b3 hide" onclick="om('mA')">+ 매물등록</button><button id="bS" class="b1 hide" onclick="om('mS')">계정설정</button><button id="bO" class="b1 hide" onclick="out()">로그아웃</button></div></div>
+<div class="nav"><strong class="brand" onclick="home()">YJG MARINE</strong><div><span id="tag" class="hide" style="color:#38bdf8;font-size:12px;margin-right:6px">관리자</span><button id="bL" class="b1" onclick="om('mL')">로그인</button><button id="bA" class="b3 hide" onclick="openAdd()">+ 매물등록</button><button id="bS" class="b1 hide" onclick="om('mS')">계정설정</button><button id="bO" class="b1 hide" onclick="out()">로그아웃</button></div></div>
 <div class="box" style="display:flex;gap:6px;flex-wrap:wrap"><button id="c_all" class="b2" onclick="sc('all')">전체</button><button id="c_fishing" class="b1" onclick="sc('fishing')">낚시보트</button><button id="c_cruiser" class="b1" onclick="sc('cruiser')">레저·크루저</button><button id="c_engine" class="b1" onclick="sc('engine')">선외기·부품</button></div>
 <div class="grid" id="list"></div>
 <div class="box"><h4>수입 예상비용 계산기</h4><div style="display:flex;gap:8px;margin-top:8px"><input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:140px"><button class="b2" onclick="calc()">계산</button><span id="res" style="align-self:center;color:#38bdf8;font-weight:700">0 만원</span></div></div>
-<div class="modal" id="mD" onclick="if(event.target===this)cm('mD')"><div class="dcard"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="background:#0284c7;font-size:11px;padding:3px 8px;border-radius:4px">상세정보</span><button class="b1" onclick="cm('mD')">✕ 닫기</button></div><img id="dImg" class="d-img" onclick="zm()" title="클릭 시 원본 확대"><div id="dThumbs" class="thumbs"></div><h2 id="dTit" style="font-size:18px;margin-top:4px"></h2><div id="dPrc" style="font-size:16px;font-weight:800;color:#38bdf8;margin-top:4px"></div><div id="dDesc" class="d-desc"></div></div></div>
+<div class="modal" id="mD" onclick="if(event.target===this)cm('mD')"><div class="dcard"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="background:#0284c7;font-size:11px;padding:3px 8px;border-radius:4px">상세정보</span><button class="b1" onclick="cm('mD')">✕ 닫기</button></div><img id="dImg" class="d-img" onclick="zm()"><div id="dThumbs" class="thumbs"></div><h2 id="dTit" style="font-size:18px;margin-top:4px"></h2><div id="dPrc" style="font-size:16px;font-weight:800;color:#38bdf8;margin-top:4px"></div><div id="dDesc" class="d-desc"></div></div></div>
 <div class="modal" id="mZ" onclick="cm('mZ')" style="z-index:110;background:rgba(0,0,0,.95)"><img id="zImg" style="max-width:96vw;max-height:94vh;object-fit:contain"></div>
 <div class="modal" id="mL"><div class="mcard"><h4>관리자 로그인</h4><input id="lId" placeholder="아이디 (기본: admin)"><input type="password" id="lPw" placeholder="비밀번호 (기본: 1234)"><button class="b2" style="width:100%" onclick="inAdm()">로그인</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mL')">닫기</button></div></div>
-<div class="modal" id="mA"><div class="mcard"><h4>매물 등록 (5장 이상 가능)</h4><select id="aCat"><option value="fishing">낚시보트</option><option value="cruiser">레저·크루저</option><option value="engine">선외기·부품</option></select><input id="aTit" placeholder="모델명"><input id="aPrc" placeholder="가격 (예: ¥8,500,000)"><textarea id="aDesc" rows="3" placeholder="상세 설명"></textarea><input type="file" id="aImg" accept="image/*" multiple><button id="btnSv" class="b3" style="width:100%" onclick="add()">등록</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mA')">닫기</button></div></div>
+<div class="modal" id="mA"><div class="mcard"><h4>매물 등록</h4><select id="aCat"><option value="fishing">낚시보트</option><option value="cruiser">레저·크루저</option><option value="engine">선외기·부품</option></select><input id="aTit" placeholder="모델명"><input id="aPrc" placeholder="가격 (예: ¥8,500,000)"><textarea id="aDesc" rows="3" placeholder="상세 설명"></textarea><input type="file" id="aImg" accept="image/*" multiple onchange="pickFiles(this)"><div id="pCnt" style="font-size:12px;color:#38bdf8;margin-bottom:6px">선택된 사진: 0장 (여러 번 추가 가능)</div><div id="pBox" class="thumbs"></div><button id="btnSv" class="b3" style="width:100%" onclick="add()">등록</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mA')">닫기</button></div></div>
 <div class="modal" id="mS"><div class="mcard"><h4>계정 변경</h4><input id="nId" placeholder="새 아이디"><input type="password" id="nPw" placeholder="새 비밀번호"><button class="b2" style="width:100%" onclick="svAdm()">저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mS')">닫기</button></div></div>
 <script>
-var DB="https:"+"//"+"yjg-marine-default-rtdb"+".firebaseio.com",items=new Array(),adm={id:"admin",pw:"1234"},on=sessionStorage.getItem("yjg_on")==="1",cat="all";
+var DB="https:"+"//"+"yjg-marine-default-rtdb"+".firebaseio.com",items=new Array(),adm={id:"admin",pw:"1234"},on=sessionStorage.getItem("yjg_on")==="1",cat="all",buf=new Array();
 function om(x){document.getElementById(x).classList.add("on")}
 function cm(x){document.getElementById(x).classList.remove("on")}
+function openAdd(){buf=new Array();document.getElementById("pCnt").textContent="선택된 사진: 0장 (여러 번 추가 가능)";document.getElementById("pBox").innerHTML="";om("mA")}
 function load(){
   fetch(DB+"/items.json").then(function(r){return r.json()}).then(function(d){items=new Array();if(d){Object.keys(d).forEach(function(k){var o=d.valueOf()[k];o.key=k;items.unshift(o)})}draw()});
   fetch(DB+"/adm.json").then(function(r){return r.json()}).then(function(d){if(d&&d.id&&d.pw)adm=d});
@@ -75,12 +76,22 @@ function calc(){var v=parseFloat(document.getElementById("jpy").value);if(v)docu
 function inAdm(){if(document.getElementById("lId").value===adm.id&&document.getElementById("lPw").value===adm.pw){on=true;sessionStorage.setItem("yjg_on","1");cm("mL");ui()}else alert("정보 불일치")}
 function out(){on=false;sessionStorage.removeItem("yjg_on");ui()}
 function svAdm(){var i=document.getElementById("nId").value,p=document.getElementById("nPw").value;if(i&&p){adm={id:i,pw:p};fetch(DB+"/adm.json",{method:"PUT",body:JSON.stringify(adm)}).then(function(){alert("저장 완료");cm("mS")})}}
-function shrink(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var cv=document.createElement("canvas"),w=im.width,h=im.height;if(w>750){h=Math.round(h*750/w);w=750}cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",0.65))};im.src=e.target.result};r.readAsDataURL(f)})}
+function shrink(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var cv=document.createElement("canvas"),w=im.width,h=im.height;if(w>700){h=Math.round(h*700/w);w=700}cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",0.6))};im.src=e.target.result};r.readAsDataURL(f)})}
+function pickFiles(inp){
+  var fl=inp.files,ts=new Array();
+  for(var i=0;i<fl.length;i++){ts.push(shrink(fl.item(i)))}
+  Promise.all(ts).then(function(arr){
+    arr.forEach(function(s){buf.push(s);var im=document.createElement("img");im.src=s;document.getElementById("pBox").appendChild(im)});
+    document.getElementById("pCnt").textContent="선택된 사진: "+buf.length+"장 (계속 추가 가능)";inp.value="";
+  });
+}
 function add(){
-  var c=document.getElementById("aCat").value,t=document.getElementById("aTit").value,p=document.getElementById("aPrc").value,d=document.getElementById("aDesc").value,fl=document.getElementById("aImg").files;
-  if(!t)return alert("모델명 입력");var btn=document.getElementById("btnSv");btn.disabled=true;btn.textContent="업로드 중...";
-  var ts=new Array();for(var i=0;i<fl.length;i++){ts.push(shrink(fl.item(i)))}
-  Promise.all(ts).then(function(arr){fetch(DB+"/items.json",{method:"POST",body:JSON.stringify({cat:c,t:t,p:p||"견적문의",d:d,imgs:arr})}).then(function(r){btn.disabled=false;btn.textContent="등록";if(!r.ok)return alert("저장 실패");document.getElementById("aTit").value="";document.getElementById("aPrc").value="";document.getElementById("aDesc").value="";document.getElementById("aImg").value="";cm("mA");load()})});
+  var c=document.getElementById("aCat").value,t=document.getElementById("aTit").value,p=document.getElementById("aPrc").value,d=document.getElementById("aDesc").value;
+  if(!t)return alert("모델명 입력");var btn=document.getElementById("btnSv");btn.disabled=true;btn.textContent="저장 중...";
+  fetch(DB+"/items.json",{method:"POST",body:JSON.stringify({cat:c,t:t,p:p||"견적문의",d:d,imgs:buf})}).then(function(r){
+    btn.disabled=false;btn.textContent="등록";if(!r.ok)return alert("저장 실패");
+    document.getElementById("aTit").value="";document.getElementById("aPrc").value="";document.getElementById("aDesc").value="";buf=new Array();cm("mA");load();
+  });
 }
 ui();load();
 </script>
