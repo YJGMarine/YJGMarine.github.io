@@ -91,8 +91,9 @@ input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;p
   <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mS')">닫기</button>
 </div></div>
 <script>
-var DB = "yjg-marine-default-rtdb.";
-var items = new Array();
+<script>
+var DB = "https://" + "yjg-marine-default-rtdb" + ".firebaseio.com";
+var items = [];
 var adm = {id: "admin", pw: "1234"};
 var isAdm = sessionStorage.getItem("yjg_on") === "1";
 var cat = "all";
@@ -102,7 +103,7 @@ function closeM(x){ document.getElementById(x).classList.remove("on"); }
 
 function loadCloud(){
   fetch(DB + "/items.json").then(function(r){ return r.json(); }).then(function(data){
-    items = new Array();
+    items = [];
     if(data){
       Object.keys(data).forEach(function(k){
         var obj = data[k];
@@ -111,10 +112,11 @@ function loadCloud(){
       });
     }
     draw();
-  });
+  }).catch(function(e){ console.log(e); });
+
   fetch(DB + "/adm.json").then(function(r){ return r.json(); }).then(function(data){
     if(data && data.id && data.pw) adm = data;
-  });
+  }).catch(function(e){ console.log(e); });
 }
 
 function ui(){
@@ -205,11 +207,12 @@ function saveAdm(){
 
 function add(){
   var c = document.getElementById("aCat").value, t = document.getElementById("aTit").value, p = document.getElementById("aPrc").value;
-  var f = document.getElementById("aImg").files.item(0);
+  var f = document.getElementById("aImg").files[0];
   if(!t) return alert("보트 모델명을 입력하세요.");
   function sv(im){
     var item = {cat: c, t: t, p: p || "견적문의", i: im};
-    fetch(DB + "/items.json", {method: "POST", body: JSON.stringify(item)}).then(function(){
+    fetch(DB + "/items.json", {method: "POST", body: JSON.stringify(item)}).then(function(res){
+      if(!res.ok) return alert("저장 실패: Firebase 규칙 설정을 확인하세요.");
       closeM("mA"); loadCloud();
     });
   }
