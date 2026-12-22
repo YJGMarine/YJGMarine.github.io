@@ -13,6 +13,8 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 12px;font-weight
 .b3{background:#059669;color:#fff}
 .nav,.box,.grid{max-width:960px;margin:0 auto 16px}
 .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid #1e293b}
+.brand{font-size:20px;color:#38bdf8;font-weight:900;cursor:pointer;user-select:none}
+.brand:hover{opacity:0.85}
 .box{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px}
@@ -27,7 +29,7 @@ input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;p
 </head>
 <body>
 <div class="nav">
-  <strong style="font-size:20px;color:#38bdf8">YJG MARINE</strong>
+  <strong class="brand" onclick="resetHome()" title="초기화면으로 이동">YJG MARINE</strong>
   <div>
     <span id="admTag" class="hide" style="color:#38bdf8;font-size:13px;margin-right:6px">관리자 모드</span>
     <button id="btnL" class="b1" onclick="openM('mL')">관리자 로그인</button>
@@ -37,11 +39,11 @@ input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;p
   </div>
 </div>
 
-<div class="box" style="display:flex;gap:8px;flex-wrap:wrap">
-  <button class="b2" onclick="setC('all')">전체 매물</button>
-  <button class="b1" onclick="setC('fishing')">낚시보트</button>
-  <button class="b1" onclick="setC('cruiser')">레저·크루저</button>
-  <button class="b1" onclick="setC('engine')">선외기·부품</button>
+<div class="box" style="display:flex;gap:8px;flex-wrap:wrap" id="catBar">
+  <button id="c_all" class="b2" onclick="setC('all')">전체 매물</button>
+  <button id="c_fishing" class="b1" onclick="setC('fishing')">낚시보트</button>
+  <button id="c_cruiser" class="b1" onclick="setC('cruiser')">레저·크루저</button>
+  <button id="c_engine" class="b1" onclick="setC('engine')">선외기·부품</button>
 </div>
 
 <div class="grid" id="list"></div>
@@ -141,7 +143,25 @@ function draw(){
   });
 }
 
-function setC(c){ cat = c; draw(); }
+function setC(c){
+  cat = c;
+  document.getElementById('c_all').className = (c === 'all') ? 'b2' : 'b1';
+  document.getElementById('c_fishing').className = (c === 'fishing') ? 'b2' : 'b1';
+  document.getElementById('c_cruiser').className = (c === 'cruiser') ? 'b2' : 'b1';
+  document.getElementById('c_engine').className = (c === 'engine') ? 'b2' : 'b1';
+  draw();
+}
+
+function resetHome(){
+  setC('all');
+  document.getElementById('jpy').value = '';
+  document.getElementById('res').textContent = '0 만원';
+  closeM('mL');
+  closeM('mA');
+  closeM('mS');
+  window.scrollTo(0, 0);
+}
+
 function calc(){
   var v = parseFloat(document.getElementById('jpy').value);
   if(!v) return alert('엔화 금액 입력');
