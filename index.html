@@ -3,35 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YJG Marine | 일본 보트 직수입 구매대행</title>
+<title>YJG Marine | 일본 보트 직수입</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Malgun Gothic", sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
   body { background: #090d16; color: #f8fafc; }
   button { cursor: pointer; border: none; background: none; font: inherit; }
   header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 14px 16px; position: sticky; top: 0; z-index: 10; }
-  .nav { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav { max-width: 1050px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand { font-size: 20px; font-weight: 900; color: #38bdf8; }
   .btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .b-dark { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
   .b-blue { background: #0284c7; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
   .b-green { background: #059669; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-  .cats { max-width: 1080px; margin: 12px auto 0; display: flex; gap: 16px; border-top: 1px solid #1e293b; padding-top: 10px; }
+  .cats { max-width: 1050px; margin: 12px auto 0; display: flex; gap: 16px; border-top: 1px solid #1e293b; padding-top: 10px; }
   .cat { color: #94a3b8; font-size: 13px; font-weight: 700; padding-bottom: 4px; }
   .cat.on { color: #38bdf8; border-bottom: 2px solid #38bdf8; }
-  .main { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
-  .hero { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .main { max-width: 1050px; margin: 0 auto; padding: 20px 16px; }
+  .hero { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 22px; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-bottom: 28px; }
   .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; overflow: hidden; }
-  .pic { height: 145px; background: #1e293b; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #38bdf8; position: relative; }
+  .pic { height: 140px; background: #1e293b; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #38bdf8; position: relative; }
   .pic img { width: 100%; height: 100%; object-fit: cover; }
   .del { position: absolute; top: 8px; right: 8px; background: #ef4444; color: #fff; font-size: 11px; padding: 3px 7px; border-radius: 4px; }
   .info { padding: 14px; }
   .box { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
   .site-a { display: block; background: #0f172a; border: 1px solid #1e293b; padding: 14px; border-radius: 8px; color: #f8fafc; text-decoration: none; }
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99; align-items: center; justify-content: center; padding: 16px; }
   .modal.show { display: flex; }
-  .m-box { background: #111827; border: 1px solid #334155; border-radius: 12px; width: 100%; max-width: 380px; padding: 20px; }
+  .m-box { background: #111827; border: 1px solid #334155; border-radius: 12px; width: 100%; max-width: 360px; padding: 20px; }
   .inp { width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 9px; border-radius: 6px; margin: 6px 0 12px; }
   .hide { display: none !important; }
 </style>
@@ -43,24 +43,24 @@
     <div class="brand">YJG MARINE</div>
     <div class="btns">
       <span id="uName" class="hide" style="font-size:12px; color:#38bdf8; font-weight:700;"></span>
-      <button type="button" id="openLogin" class="b-dark">로그인</button>
-      <button type="button" id="openJoin" class="b-dark">회원가입</button>
-      <button type="button" id="openAdd" class="b-green hide">+ 매물등록</button>
-      <button type="button" id="openAdmin" class="b-dark hide">관리자수정</button>
-      <button type="button" id="doLogout" class="b-dark hide">로그아웃</button>
+      <button type="button" onclick="show('mLogin')" id="openLogin" class="b-dark">로그인</button>
+      <button type="button" onclick="show('mJoin')" id="openJoin" class="b-dark">회원가입</button>
+      <button type="button" onclick="show('mAdd')" id="openAdd" class="b-green hide">+ 매물등록</button>
+      <button type="button" onclick="show('mAdmin')" id="openAdmin" class="b-dark hide">관리자수정</button>
+      <button type="button" onclick="doLogout()" id="logoutBtn" class="b-dark hide">로그아웃</button>
     </div>
   </div>
   <div class="cats">
-    <button type="button" class="cat on" data-c="all">전체 매물</button>
-    <button type="button" class="cat" data-c="fishing">낚시보트</button>
-    <button type="button" class="cat" data-c="cruiser">레저·크루저</button>
-    <button type="button" class="cat" data-c="engine">선외기·부품</button>
+    <button type="button" onclick="setCat('all', this)" class="cat on">전체 매물</button>
+    <button type="button" onclick="setCat('fishing', this)" class="cat">낚시보트</button>
+    <button type="button" onclick="setCat('cruiser', this)" class="cat">레저·크루저</button>
+    <button type="button" onclick="setCat('engine', this)" class="cat">선외기·부품</button>
   </div>
 </header>
 
 <div class="main">
   <div class="hero">
-    <h2 style="margin-bottom:8px;">일본 중고보트 · 낚시배 직수입 구매대행</h2>
+    <h2 style="margin-bottom:6px;">일본 중고보트 · 낚시배 직수입 구매대행</h2>
     <p style="font-size:13px; color:#94a3b8;">일본 현지 매물 링크만 보내주시면 현지 검수부터 통관, 안전검사까지 투명하게 대행합니다.</p>
   </div>
 
@@ -79,7 +79,7 @@
     <h3 style="font-size:16px; margin-bottom:10px;">일본 보트 예상 수입비용 계산기</h3>
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
       <input type="number" id="jpyVal" placeholder="현지 가격(만 엔)" style="background:#1e293b; border:1px solid #334155; color:#fff; padding:8px 12px; border-radius:6px; width:160px;">
-      <button type="button" id="calcBtn" class="b-blue">계산하기</button>
+      <button type="button" onclick="calcCost()" class="b-blue">계산하기</button>
       <span id="calcOut" style="font-weight:800; color:#38bdf8; margin-left:10px;">예상 합계: 0 만원</span>
     </div>
   </div>
@@ -88,11 +88,11 @@
 <div class="modal" id="mLogin">
   <div class="m-box">
     <h3 style="margin-bottom:12px;">로그인</h3>
-    <button type="button" id="kakaoBtn" style="width:100%; background:#fee500; color:#000; font-weight:800; padding:10px; border-radius:6px; margin-bottom:12px;">카카오 인증 로그인</button>
+    <button type="button" onclick="kakaoLogin()" style="width:100%; background:#fee500; color:#000; font-weight:800; padding:10px; border-radius:6px; margin-bottom:12px;">카카오 인증 로그인</button>
     <input type="text" id="lId" class="inp" placeholder="아이디 (관리자 기본: admin)">
     <input type="password" id="lPw" class="inp" placeholder="비밀번호 (관리자 기본: 1234)">
-    <button type="button" id="loginSub" class="b-blue" style="width:100%; padding:10px;">로그인</button>
-    <button type="button" class="b-dark close" data-m="mLogin" style="width:100%; margin-top:6px;">닫기</button>
+    <button type="button" onclick="loginSubmit()" class="b-blue" style="width:100%; padding:10px;">로그인</button>
+    <button type="button" onclick="hide('mLogin')" class="b-dark" style="width:100%; margin-top:6px;">닫기</button>
   </div>
 </div>
 
@@ -102,16 +102,16 @@
     <input type="text" id="jName" class="inp" placeholder="실명 입력">
     <div style="display:flex; gap:6px;">
       <input type="tel" id="jPhone" class="inp" placeholder="휴대폰 번호">
-      <button type="button" id="sendSms" class="b-dark" style="height:38px; margin-top:6px;">인증발송</button>
+      <button type="button" onclick="sendSms()" class="b-dark" style="height:38px; margin-top:6px;">인증발송</button>
     </div>
     <div id="smsBox" class="hide" style="display:flex; gap:6px;">
       <input type="text" id="jCode" class="inp" placeholder="인증번호 6자리">
-      <button type="button" id="chkSms" class="b-blue" style="height:38px; margin-top:6px;">확인</button>
+      <button type="button" onclick="chkSms()" class="b-blue" style="height:38px; margin-top:6px;">확인</button>
     </div>
     <input type="text" id="jId" class="inp" placeholder="아이디">
     <input type="password" id="jPw" class="inp" placeholder="비밀번호">
-    <button type="button" id="joinSub" class="b-blue" style="width:100%; padding:10px;">가입완료</button>
-    <button type="button" class="b-dark close" data-m="mJoin" style="width:100%; margin-top:6px;">닫기</button>
+    <button type="button" onclick="joinSubmit()" class="b-blue" style="width:100%; padding:10px;">가입완료</button>
+    <button type="button" onclick="hide('mJoin')" class="b-dark" style="width:100%; margin-top:6px;">닫기</button>
   </div>
 </div>
 
@@ -126,8 +126,8 @@
     <input type="text" id="aTitle" class="inp" placeholder="모델명 (예: YAMAHA YFR-27)">
     <input type="text" id="aPrice" class="inp" placeholder="가격 (예: ¥8,500,000)">
     <input type="file" id="aFile" class="inp" accept="image/*">
-    <button type="button" id="addSub" class="b-green" style="width:100%; padding:10px;">등록하기</button>
-    <button type="button" class="b-dark close" data-m="mAdd" style="width:100%; margin-top:6px;">닫기</button>
+    <button type="button" onclick="addSubmit()" class="b-green" style="width:100%; padding:10px;">등록하기</button>
+    <button type="button" onclick="hide('mAdd')" class="b-dark" style="width:100%; margin-top:6px;">닫기</button>
   </div>
 </div>
 
@@ -136,34 +136,29 @@
     <h3 style="margin-bottom:12px;">관리자 계정 변경</h3>
     <input type="text" id="newId" class="inp" placeholder="새 관리자 아이디">
     <input type="password" id="newPw" class="inp" placeholder="새 관리자 비밀번호">
-    <button type="button" id="adminSub" class="b-blue" style="width:100%; padding:10px;">저장하기</button>
-    <button type="button" class="b-dark close" data-m="mAdmin" style="width:100%; margin-top:6px;">닫기</button>
+    <button type="button" onclick="adminSubmit()" class="b-blue" style="width:100%; padding:10px;">저장하기</button>
+    <button type="button" onclick="hide('mAdmin')" class="b-dark" style="width:100%; margin-top:6px;">닫기</button>
   </div>
 </div>
 
 <script>
-window.addEventListener('DOMContentLoaded', function() {
-  var defItems = new Array(
-    { id: 1, cat: 'fishing', title: 'YAMAHA YFR-27EX', price: '¥8,500,000~ (수배가능)', img: '' },
-    { id: 2, cat: 'fishing', title: 'YANMAR FX27Z', price: '¥9,500,000~ (수배가능)', img: '' },
-    { id: 3, cat: 'cruiser', title: 'YAMAHA SR-XX', price: '¥5,500,000~ (수배가능)', img: '' },
-    { id: 4, cat: 'engine', title: '일본 선외기 직구', price: '모델별 견적 문의', img: '' }
-  );
-  var items = JSON.parse(localStorage.getItem('yjg_items') || 'null') || defItems;
-  var adm = JSON.parse(localStorage.getItem('yjg_adm') || 'null') || { id: 'admin', pw: '1234' };
-  var user = JSON.parse(localStorage.getItem('yjg_usr') || 'null');
-  var curCat = 'all';
-  var smsCode = '';
-  var okSms = false;
+var items = JSON.parse(localStorage.getItem('yjg_items') || 'null') || [
+  { id: 1, cat: 'fishing', title: 'YAMAHA YFR-27EX', price: '¥8,500,000~ (수배가능)', img: '' },
+  { id: 2, cat: 'fishing', title: 'YANMAR FX27Z', price: '¥9,500,000~ (수배가능)', img: '' },
+  { id: 3, cat: 'cruiser', title: 'YAMAHA SR-XX', price: '¥5,500,000~ (수배가능)', img: '' },
+  { id: 4, cat: 'engine', title: '일본 선외기 직구', price: '모델별 견적 문의', img: '' }
+];
+var adm = JSON.parse(localStorage.getItem('yjg_adm') || 'null') || { id: 'admin', pw: '1234' };
+var user = JSON.parse(localStorage.getItem('yjg_usr') || 'null');
+var curCat = 'all', smsCode = '', okSms = false;
 
-  function show(id) { document.getElementById(id).classList.add('show'); }
-  function hide(id) { document.getElementById(id).classList.remove('show'); }
+function show(id) { document.getElementById(id).classList.add('show'); }
+function hide(id) { document.getElementById(id).classList.remove('show'); }
 
-  function syncUI() {
-    var isAdm = user && user.role === 'admin';
-    document.getElementById('uName').textContent = user ? user.name : '';
-    document.getElementById('uName').classList.toggle('hide', !user);
-    document.getElementById('openLogin').classList.toggle('hide', !!user);
-    document.getElementById('openJoin').classList.toggle('hide', !!user);
-    document.getElementById('openAdd').classList.toggle('hide', !isAdm);
-    document.getElementById('openAdmin').classList.toggle('hide', !isAdm);
+function syncUI() {
+  var isAdm = user && user.role === 'admin';
+  document.getElementById('uName').textContent = user ? user.name : '';
+  document.getElementById('uName').classList.toggle('hide', !user);
+  document.getElementById('openLogin').classList.toggle('hide', !!user);
+  document.getElementById('openJoin').classList.toggle('hide', !!user);
+  document.getElementById('openAdd').classList.toggle('hide', !isAdm);
