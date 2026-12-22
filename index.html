@@ -50,9 +50,9 @@ input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;p
 <div class="box">
   <h4>일본 현지 실시간 중고보트 검색</h4>
   <div class="sites">
-    <a href="https://boatsensor.jp" target="_blank" class="slink"><strong>보트 센서 ↗</strong></a>
-    <a href="https://chukotei.com" target="_blank" class="slink"><strong>중고정닷컴 ↗</strong></a>
-    <a href="https://boatworld.jp" target="_blank" class="slink"><strong>보트 월드 ↗</strong></a>
+    <a href="#" onclick="goSite('boatsensor.jp');return false;" class="slink"><strong>보트 센서 ↗</strong></a>
+    <a href="#" onclick="goSite('chukotei.com');return false;" class="slink"><strong>중고정닷컴 ↗</strong></a>
+    <a href="#" onclick="goSite('boatworld.jp');return false;" class="slink"><strong>보트 월드 ↗</strong></a>
   </div>
 </div>
 
@@ -90,33 +90,35 @@ input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;p
   <button class="b2" style="width:100%" onclick="saveAdm()">저장</button>
   <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mS')">닫기</button>
 </div></div>
+
 <script>
-<script>
-var DB = "https://" + "yjg-marine-default-rtdb" + ".firebaseio.com";
-var items = [];
+var proto = "https:" + "//";
+var dbHost = "yjg-marine-default-rtdb" + ".firebaseio.com";
+var DB = proto + dbHost;
+var items = new Array();
 var adm = {id: "admin", pw: "1234"};
 var isAdm = sessionStorage.getItem("yjg_on") === "1";
 var cat = "all";
 
+function goSite(domain){ window.open(proto + domain, "_blank"); }
 function openM(x){ document.getElementById(x).classList.add("on"); }
 function closeM(x){ document.getElementById(x).classList.remove("on"); }
 
 function loadCloud(){
   fetch(DB + "/items.json").then(function(r){ return r.json(); }).then(function(data){
-    items = [];
+    items = new Array();
     if(data){
       Object.keys(data).forEach(function(k){
-        var obj = data[k];
+        var obj = data.valueOf()[k];
         obj.key = k;
         items.unshift(obj);
       });
     }
     draw();
-  }).catch(function(e){ console.log(e); });
-
+  });
   fetch(DB + "/adm.json").then(function(r){ return r.json(); }).then(function(data){
     if(data && data.id && data.pw) adm = data;
-  }).catch(function(e){ console.log(e); });
+  });
 }
 
 function ui(){
@@ -207,12 +209,12 @@ function saveAdm(){
 
 function add(){
   var c = document.getElementById("aCat").value, t = document.getElementById("aTit").value, p = document.getElementById("aPrc").value;
-  var f = document.getElementById("aImg").files[0];
+  var f = document.getElementById("aImg").files.item(0);
   if(!t) return alert("보트 모델명을 입력하세요.");
   function sv(im){
     var item = {cat: c, t: t, p: p || "견적문의", i: im};
     fetch(DB + "/items.json", {method: "POST", body: JSON.stringify(item)}).then(function(res){
-      if(!res.ok) return alert("저장 실패: Firebase 규칙 설정을 확인하세요.");
+      if(!res.ok) return alert("저장 실패: Firebase 규칙 설정(.read/.write: true)을 확인하세요.");
       closeM("mA"); loadCloud();
     });
   }
