@@ -2,231 +2,87 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YJG Marine | 일본 중고보트 직수입</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YJG Marine</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#090d16;color:#fff;padding:16px}
-button{cursor:pointer;border:none;border-radius:6px;padding:7px 12px;font-weight:700;font-size:12px}
-.b1{background:#1e293b;color:#fff;border:1px solid #334155}
-.b2{background:#0284c7;color:#fff}
-.b3{background:#059669;color:#fff}
-.nav,.box,.grid{max-width:960px;margin:0 auto 16px}
-.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid #1e293b}
+body{background:#090d16;color:#fff;padding:14px}
+button{cursor:pointer;border:none;border-radius:6px;padding:7px 11px;font-weight:700;font-size:12px}
+.b1{background:#1e293b;color:#fff;border:1px solid #334155}.b2{background:#0284c7;color:#fff}.b3{background:#059669;color:#fff}
+.nav,.box,.grid{max-width:960px;margin:0 auto 12px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #1e293b}
 .brand{font-size:20px;color:#38bdf8;font-weight:900;cursor:pointer}
-.box{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px;z-index:99}
+.box{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px;cursor:pointer;position:relative}
+.cnt{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.75);color:#38bdf8;font-size:11px;padding:2px 6px;border-radius:4px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:12px;z-index:99}
 .modal.on{display:flex}
-.mcard{background:#111827;border:1px solid #334155;border-radius:10px;width:100%;max-width:340px;padding:18px}
-input,select{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:6px 0 10px}
+.mcard,.dcard{background:#111827;border:1px solid #334155;border-radius:12px;width:100%;padding:16px;max-height:92vh;overflow-y:auto}
+.mcard{max-width:340px}.dcard{max-width:640px}
+.d-img{width:100%;max-height:380px;object-fit:contain;background:#090d16;border-radius:8px;cursor:zoom-in}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.thumbs img{width:56px;height:42px;object-fit:cover;border-radius:4px;border:2px solid transparent;cursor:pointer;flex-shrink:0}
+.thumbs img.on{border-color:#38bdf8}
+.d-desc{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;font-size:13px;color:#cbd5e1;white-space:pre-wrap;margin-top:8px}
+input,select,textarea{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;margin:4px 0 8px}
 .hide{display:none!important}
-.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
-.slink{display:block;background:#0f172a;border:1px solid #1e293b;padding:12px;border-radius:8px;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="nav">
-  <strong class="brand" onclick="resetHome()">YJG MARINE</strong>
-  <div>
-    <span id="admTag" class="hide" style="color:#38bdf8;font-size:13px;margin-right:6px">관리자</span>
-    <button id="btnL" class="b1" onclick="openM('mL')">로그인</button>
-    <button id="btnA" class="b3 hide" onclick="openM('mA')">+ 매물등록</button>
-    <button id="btnS" class="b1 hide" onclick="openM('mS')">계정설정</button>
-    <button id="btnO" class="b1 hide" onclick="logout()">로그아웃</button>
-  </div>
-</div>
-
-<div class="box" style="display:flex;gap:8px;flex-wrap:wrap">
-  <button id="c_all" class="b2" onclick="setC('all')">전체</button>
-  <button id="c_fishing" class="b1" onclick="setC('fishing')">낚시보트</button>
-  <button id="c_cruiser" class="b1" onclick="setC('cruiser')">레저·크루저</button>
-  <button id="c_engine" class="b1" onclick="setC('engine')">선외기·부품</button>
-</div>
-
+<div class="nav"><strong class="brand" onclick="home()">YJG MARINE</strong><div><span id="tag" class="hide" style="color:#38bdf8;font-size:12px;margin-right:6px">관리자</span><button id="bL" class="b1" onclick="om('mL')">로그인</button><button id="bA" class="b3 hide" onclick="om('mA')">+ 매물등록</button><button id="bS" class="b1 hide" onclick="om('mS')">계정설정</button><button id="bO" class="b1 hide" onclick="out()">로그아웃</button></div></div>
+<div class="box" style="display:flex;gap:6px;flex-wrap:wrap"><button id="c_all" class="b2" onclick="sc('all')">전체</button><button id="c_fishing" class="b1" onclick="sc('fishing')">낚시보트</button><button id="c_cruiser" class="b1" onclick="sc('cruiser')">레저·크루저</button><button id="c_engine" class="b1" onclick="sc('engine')">선외기·부품</button></div>
 <div class="grid" id="list"></div>
-
-<div class="box">
-  <h4>일본 현지 실시간 중고보트 검색</h4>
-  <div class="sites">
-    <a href="#" onclick="goSite('boatsensor.jp');return false;" class="slink"><strong>보트 센서 ↗</strong></a>
-    <a href="#" onclick="goSite('chukotei.com');return false;" class="slink"><strong>중고정닷컴 ↗</strong></a>
-    <a href="#" onclick="goSite('boatworld.jp');return false;" class="slink"><strong>보트 월드 ↗</strong></a>
-  </div>
-</div>
-
-<div class="box">
-  <h4>수입 예상비용 계산기</h4>
-  <div style="display:flex;gap:8px;margin-top:8px">
-    <input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:150px">
-    <button class="b2" onclick="calc()">계산</button>
-    <span id="res" style="align-self:center;color:#38bdf8;font-weight:700">0 만원</span>
-  </div>
-</div>
-
-<div class="modal" id="mL"><div class="mcard">
-  <h4>관리자 로그인</h4>
-  <input id="lId" placeholder="아이디 (기본: admin)">
-  <input type="password" id="lPw" placeholder="비밀번호 (기본: 1234)">
-  <button class="b2" style="width:100%" onclick="login()">로그인</button>
-  <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mL')">닫기</button>
-</div></div>
-
-<div class="modal" id="mA"><div class="mcard">
-  <h4>신규 매물 등록</h4>
-  <select id="aCat"><option value="fishing">낚시보트</option><option value="cruiser">레저·크루저</option><option value="engine">선외기·부품</option></select>
-  <input id="aTit" placeholder="보트 모델명">
-  <input id="aPrc" placeholder="가격 (예: ¥8,500,000)">
-  <input type="file" id="aImg" accept="image/*">
-  <button class="b3" style="width:100%" onclick="add()">등록</button>
-  <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mA')">닫기</button>
-</div></div>
-
-<div class="modal" id="mS"><div class="mcard">
-  <h4>관리자 계정 변경</h4>
-  <input id="nId" placeholder="새 관리자 아이디">
-  <input type="password" id="nPw" placeholder="새 관리자 비밀번호">
-  <button class="b2" style="width:100%" onclick="saveAdm()">저장</button>
-  <button class="b1" style="width:100%;margin-top:6px" onclick="closeM('mS')">닫기</button>
-</div></div>
-
+<div class="box"><h4>수입 예상비용 계산기</h4><div style="display:flex;gap:8px;margin-top:8px"><input type="number" id="jpy" placeholder="현지 가격(만 엔)" style="margin:0;width:140px"><button class="b2" onclick="calc()">계산</button><span id="res" style="align-self:center;color:#38bdf8;font-weight:700">0 만원</span></div></div>
+<div class="modal" id="mD" onclick="if(event.target===this)cm('mD')"><div class="dcard"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="background:#0284c7;font-size:11px;padding:3px 8px;border-radius:4px">상세정보</span><button class="b1" onclick="cm('mD')">✕ 닫기</button></div><img id="dImg" class="d-img" onclick="zm()" title="클릭 시 원본 확대"><div id="dThumbs" class="thumbs"></div><h2 id="dTit" style="font-size:18px;margin-top:4px"></h2><div id="dPrc" style="font-size:16px;font-weight:800;color:#38bdf8;margin-top:4px"></div><div id="dDesc" class="d-desc"></div></div></div>
+<div class="modal" id="mZ" onclick="cm('mZ')" style="z-index:110;background:rgba(0,0,0,.95)"><img id="zImg" style="max-width:96vw;max-height:94vh;object-fit:contain"></div>
+<div class="modal" id="mL"><div class="mcard"><h4>관리자 로그인</h4><input id="lId" placeholder="아이디 (기본: admin)"><input type="password" id="lPw" placeholder="비밀번호 (기본: 1234)"><button class="b2" style="width:100%" onclick="inAdm()">로그인</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mL')">닫기</button></div></div>
+<div class="modal" id="mA"><div class="mcard"><h4>매물 등록 (5장 이상 가능)</h4><select id="aCat"><option value="fishing">낚시보트</option><option value="cruiser">레저·크루저</option><option value="engine">선외기·부품</option></select><input id="aTit" placeholder="모델명"><input id="aPrc" placeholder="가격 (예: ¥8,500,000)"><textarea id="aDesc" rows="3" placeholder="상세 설명"></textarea><input type="file" id="aImg" accept="image/*" multiple><button id="btnSv" class="b3" style="width:100%" onclick="add()">등록</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mA')">닫기</button></div></div>
+<div class="modal" id="mS"><div class="mcard"><h4>계정 변경</h4><input id="nId" placeholder="새 아이디"><input type="password" id="nPw" placeholder="새 비밀번호"><button class="b2" style="width:100%" onclick="svAdm()">저장</button><button class="b1" style="width:100%;margin-top:6px" onclick="cm('mS')">닫기</button></div></div>
 <script>
-var proto = "https:" + "//";
-var dbHost = "yjg-marine-default-rtdb" + ".firebaseio.com";
-var DB = proto + dbHost;
-var items = new Array();
-var adm = {id: "admin", pw: "1234"};
-var isAdm = sessionStorage.getItem("yjg_on") === "1";
-var cat = "all";
-
-function goSite(domain){ window.open(proto + domain, "_blank"); }
-function openM(x){ document.getElementById(x).classList.add("on"); }
-function closeM(x){ document.getElementById(x).classList.remove("on"); }
-
-function loadCloud(){
-  fetch(DB + "/items.json").then(function(r){ return r.json(); }).then(function(data){
-    items = new Array();
-    if(data){
-      Object.keys(data).forEach(function(k){
-        var obj = data.valueOf()[k];
-        obj.key = k;
-        items.unshift(obj);
-      });
-    }
-    draw();
-  });
-  fetch(DB + "/adm.json").then(function(r){ return r.json(); }).then(function(data){
-    if(data && data.id && data.pw) adm = data;
-  });
+var DB="https:"+"//"+"yjg-marine-default-rtdb"+".firebaseio.com",items=new Array(),adm={id:"admin",pw:"1234"},on=sessionStorage.getItem("yjg_on")==="1",cat="all";
+function om(x){document.getElementById(x).classList.add("on")}
+function cm(x){document.getElementById(x).classList.remove("on")}
+function load(){
+  fetch(DB+"/items.json").then(function(r){return r.json()}).then(function(d){items=new Array();if(d){Object.keys(d).forEach(function(k){var o=d.valueOf()[k];o.key=k;items.unshift(o)})}draw()});
+  fetch(DB+"/adm.json").then(function(r){return r.json()}).then(function(d){if(d&&d.id&&d.pw)adm=d});
 }
-
-function ui(){
-  document.getElementById("admTag").classList.toggle("hide", !isAdm);
-  document.getElementById("btnL").classList.toggle("hide", isAdm);
-  document.getElementById("btnA").classList.toggle("hide", !isAdm);
-  document.getElementById("btnS").classList.toggle("hide", !isAdm);
-  document.getElementById("btnO").classList.toggle("hide", !isAdm);
-  draw();
+function ui(){document.getElementById("tag").classList.toggle("hide",!on);document.getElementById("bL").classList.toggle("hide",on);document.getElementById("bA").classList.toggle("hide",!on);document.getElementById("bS").classList.toggle("hide",!on);document.getElementById("bO").classList.toggle("hide",!on);draw()}
+function det(x){
+  document.getElementById("dTit").textContent=x.t;document.getElementById("dPrc").textContent=x.p;document.getElementById("dDesc").textContent=x.d||"상세 문의 바랍니다.";
+  var img=document.getElementById("dImg"),tb=document.getElementById("dThumbs");tb.innerHTML="";var imgs=x.imgs||(x.i?new Array(x.i):new Array());
+  if(imgs.length){
+    img.src=imgs.at(0);img.classList.remove("hide");
+    imgs.forEach(function(s,idx){var t=document.createElement("img");t.src=s;if(idx===0)t.className="on";t.onclick=function(){img.src=s;tb.querySelectorAll("img").forEach(function(z){z.classList.remove("on")});t.className="on"};tb.appendChild(t)});
+  }else{img.classList.add("hide")}
+  om("mD");
 }
-
+function zm(){var s=document.getElementById("dImg").src;if(s){document.getElementById("zImg").src=s;om("mZ")}}
 function draw(){
-  var b = document.getElementById("list");
-  b.innerHTML = "";
-  var list = items.filter(function(x){ return cat === "all" || x.cat === cat; });
-  if(list.length === 0){
-    b.innerHTML = "<div style='color:#94a3b8;font-size:13px'>등록된 매물이 없습니다. (관리자 로그인 후 매물을 등록해 주세요)</div>";
-    return;
-  }
-  list.forEach(function(x){
-    var d = document.createElement("div");
-    d.className = "card";
-    if(x.i){
-      var im = document.createElement("img");
-      im.src = x.i;
-      im.style.cssText = "width:100%;height:130px;object-fit:cover;border-radius:6px;margin-bottom:8px";
-      d.appendChild(im);
-    }
-    var h = document.createElement("div");
-    h.innerHTML = "<strong>" + x.t + "</strong><p style='color:#38bdf8;font-size:13px;margin-top:4px'>" + x.p + "</p>";
-    d.appendChild(h);
-    if(isAdm){
-      var del = document.createElement("button");
-      del.textContent = "삭제";
-      del.style.cssText = "background:#ef4444;color:#fff;margin-top:8px;padding:4px 8px;font-size:11px";
-      del.onclick = function(){
-        if(!confirm("삭제하시겠습니까?")) return;
-        fetch(DB + "/items/" + x.key + ".json", {method: "DELETE"}).then(function(){ loadCloud(); });
-      };
-      d.appendChild(del);
-    }
+  var b=document.getElementById("list");b.innerHTML="";var l=items.filter(function(x){return cat==="all"||x.cat===cat});
+  if(!l.length){b.innerHTML="<div style='color:#94a3b8;font-size:13px'>등록된 매물이 없습니다.</div>";return}
+  l.forEach(function(x){
+    var d=document.createElement("div");d.className="card";d.onclick=function(){det(x)};var imgs=x.imgs||(x.i?new Array(x.i):new Array());
+    if(imgs.length){var im=document.createElement("img");im.src=imgs.at(0);im.style.cssText="width:100%;height:135px;object-fit:cover;border-radius:6px;margin-bottom:8px";d.appendChild(im);if(imgs.length>1){var bg=document.createElement("span");bg.className="cnt";bg.textContent="+"+(imgs.length-1)+"장";d.appendChild(bg)}}
+    var h=document.createElement("div");h.innerHTML="<strong>"+x.t+"</strong><p style='color:#38bdf8;font-size:13px;margin-top:4px'>"+x.p+"</p>";d.appendChild(h);
+    if(on){var del=document.createElement("button");del.textContent="삭제";del.style.cssText="background:#ef4444;color:#fff;margin-top:8px;padding:4px 8px;font-size:11px";del.onclick=function(e){e.stopPropagation();if(confirm("삭제할까요?"))fetch(DB+"/items/"+x.key+".json",{method:"DELETE"}).then(load)};d.appendChild(del)}
     b.appendChild(d);
   });
 }
-
-function setC(c){
-  cat = c;
-  document.getElementById("c_all").className = (c === "all") ? "b2" : "b1";
-  document.getElementById("c_fishing").className = (c === "fishing") ? "b2" : "b1";
-  document.getElementById("c_cruiser").className = (c === "cruiser") ? "b2" : "b1";
-  document.getElementById("c_engine").className = (c === "engine") ? "b2" : "b1";
-  draw();
-}
-
-function resetHome(){
-  setC("all");
-  document.getElementById("jpy").value = "";
-  document.getElementById("res").textContent = "0 만원";
-  closeM("mL"); closeM("mA"); closeM("mS");
-  window.scrollTo(0, 0);
-}
-
-function calc(){
-  var v = parseFloat(document.getElementById("jpy").value);
-  if(!v) return alert("엔화 금액을 입력하세요.");
-  document.getElementById("res").textContent = Math.round(v * 9.2 * 1.188).toLocaleString() + " 만원";
-}
-
-function login(){
-  var i = document.getElementById("lId").value, p = document.getElementById("lPw").value;
-  if(i === adm.id && p === adm.pw){
-    isAdm = true;
-    sessionStorage.setItem("yjg_on", "1");
-    closeM("mL"); ui();
-  } else alert("관리자 정보가 일치하지 않습니다.");
-}
-
-function logout(){ isAdm = false; sessionStorage.removeItem("yjg_on"); ui(); }
-
-function saveAdm(){
-  var i = document.getElementById("nId").value, p = document.getElementById("nPw").value;
-  if(!i || !p) return alert("새 아이디와 비밀번호를 입력하세요.");
-  adm = {id: i, pw: p};
-  fetch(DB + "/adm.json", {method: "PUT", body: JSON.stringify(adm)}).then(function(){
-    alert("관리자 계정이 클라우드에 저장되었습니다."); closeM("mS");
-  });
-}
-
+function sc(c){cat=c;document.getElementById("c_all").className=c==="all"?"b2":"b1";document.getElementById("c_fishing").className=c==="fishing"?"b2":"b1";document.getElementById("c_cruiser").className=c==="cruiser"?"b2":"b1";document.getElementById("c_engine").className=c==="engine"?"b2":"b1";draw()}
+function home(){sc("all");document.getElementById("jpy").value="";document.getElementById("res").textContent="0 만원";cm("mL");cm("mA");cm("mS");cm("mD");cm("mZ");window.scrollTo(0,0)}
+function calc(){var v=parseFloat(document.getElementById("jpy").value);if(v)document.getElementById("res").textContent=Math.round(v*9.2*1.188).toLocaleString()+" 만원"}
+function inAdm(){if(document.getElementById("lId").value===adm.id&&document.getElementById("lPw").value===adm.pw){on=true;sessionStorage.setItem("yjg_on","1");cm("mL");ui()}else alert("정보 불일치")}
+function out(){on=false;sessionStorage.removeItem("yjg_on");ui()}
+function svAdm(){var i=document.getElementById("nId").value,p=document.getElementById("nPw").value;if(i&&p){adm={id:i,pw:p};fetch(DB+"/adm.json",{method:"PUT",body:JSON.stringify(adm)}).then(function(){alert("저장 완료");cm("mS")})}}
+function shrink(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var cv=document.createElement("canvas"),w=im.width,h=im.height;if(w>750){h=Math.round(h*750/w);w=750}cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",0.65))};im.src=e.target.result};r.readAsDataURL(f)})}
 function add(){
-  var c = document.getElementById("aCat").value, t = document.getElementById("aTit").value, p = document.getElementById("aPrc").value;
-  var f = document.getElementById("aImg").files.item(0);
-  if(!t) return alert("보트 모델명을 입력하세요.");
-  function sv(im){
-    var item = {cat: c, t: t, p: p || "견적문의", i: im};
-    fetch(DB + "/items.json", {method: "POST", body: JSON.stringify(item)}).then(function(res){
-      if(!res.ok) return alert("저장 실패: Firebase 규칙 설정(.read/.write: true)을 확인하세요.");
-      closeM("mA"); loadCloud();
-    });
-  }
-  if(f){
-    var r = new FileReader();
-    r.onload = function(e){ sv(e.target.result); };
-    r.readAsDataURL(f);
-  } else sv("");
+  var c=document.getElementById("aCat").value,t=document.getElementById("aTit").value,p=document.getElementById("aPrc").value,d=document.getElementById("aDesc").value,fl=document.getElementById("aImg").files;
+  if(!t)return alert("모델명 입력");var btn=document.getElementById("btnSv");btn.disabled=true;btn.textContent="업로드 중...";
+  var ts=new Array();for(var i=0;i<fl.length;i++){ts.push(shrink(fl.item(i)))}
+  Promise.all(ts).then(function(arr){fetch(DB+"/items.json",{method:"POST",body:JSON.stringify({cat:c,t:t,p:p||"견적문의",d:d,imgs:arr})}).then(function(r){btn.disabled=false;btn.textContent="등록";if(!r.ok)return alert("저장 실패");document.getElementById("aTit").value="";document.getElementById("aPrc").value="";document.getElementById("aDesc").value="";document.getElementById("aImg").value="";cm("mA");load()})});
 }
-
-ui();
-loadCloud();
+ui();load();
 </script>
 </body>
 </html>
