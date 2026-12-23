@@ -116,15 +116,23 @@ function sendQ(){
   });
 }
 function openQList(){
-  var bx=document.getElementById("qBox");bx.innerHTML="<div style='color:#64748b'>불러오는 중...</div>";om("mQList");
+  var bx=document.getElementById("qBox");bx.innerHTML="";
+  var ld=document.createElement("div");ld.style.color="#64748b";ld.textContent="불러오는 중...";bx.appendChild(ld);
+  om("mQList");
   fetch(DB+"/quotes.json").then(function(r){return r.json()}).then(function(d){
-    bx.innerHTML="";if(!d){bx.innerHTML="<div style='color:#64748b'>접수된 견적 문의가 없습니다.</div>";return}
+    bx.innerHTML="";
+    if(!d){var emp=document.createElement("div");emp.style.color="#64748b";emp.textContent="접수된 견적 문의가 없습니다.";bx.appendChild(emp);return}
     Object.keys(d).reverse().forEach(function(k){
       var q=d.valueOf()[k],el=document.createElement("div");el.className="q-item";
-      el.innerHTML="<div style='display:flex;justify-content:space-between;color:#0284c7;font-weight:700'><span>"+q.nm+" ("+q.tl+")</span><span style='font-size:11px;color:#64748b'>"+(q.dt||"")+"</span></div><div style='margin-top:4px;font-weight:700'>희망모델: "+(q.md||"미지정")+"</div><div style='margin-top:4px;color:#334155;white-space:pre-wrap'>"+(q.ms||"")+"</div>";
+      var top=document.createElement("div");top.style.cssText="display:flex;justify-content:space-between;color:#0284c7;font-weight:700";
+      var s1=document.createElement("span");s1.textContent=q.nm+" ("+q.tl+")";
+      var s2=document.createElement("span");s2.style.cssText="font-size:11px;color:#64748b";s2.textContent=q.dt||"";
+      top.appendChild(s1);top.appendChild(s2);
+      var md=document.createElement("div");md.style.cssText="margin-top:4px;font-weight:700";md.textContent="희망모델: "+(q.md||"미지정");
+      var ms=document.createElement("div");ms.style.cssText="margin-top:4px;color:#334155;white-space:pre-wrap";ms.textContent=q.ms||"";
       var del=document.createElement("button");del.textContent="삭제";del.style.cssText="background:#ef4444;color:#fff;margin-top:8px;padding:4px 8px;font-size:11px";
       del.onclick=function(){if(confirm("문의 내역을 삭제할까요?"))fetch(DB+"/quotes/"+k+".json",{method:"DELETE"}).then(openQList)};
-      el.appendChild(del);bx.appendChild(el);
+      el.appendChild(top);el.appendChild(md);el.appendChild(ms);el.appendChild(del);bx.appendChild(el);
     });
   });
 }
@@ -178,7 +186,12 @@ function drawCfg(){
   var cs=new Array();if(cfg.tel)cs.push("상담전화: "+cfg.tel);if(cfg.mail)cs.push("이메일: "+cfg.mail);document.getElementById("fContact").textContent=cs.join("  |  ");
 }
 function drawIntro(){var box=document.getElementById("introBox");if(intro&&(intro.t||intro.d)){document.getElementById("introTit").textContent=intro.t||"";document.getElementById("introTxt").textContent=intro.d||"";box.classList.remove("hide")}else{box.classList.add("hide")}}
-function drawPol(){document.getElementById("noticeBox").innerHTML="<h3 style='font-size:16px;color:#0284c7;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:8px'>📢 공지사항 및 구매대행 환불정책</h3><div style='white-space:pre-wrap'>"+(pol||defPol)+"</div>"}
+function drawPol(){
+  var nb=document.getElementById("noticeBox");nb.innerHTML="";
+  var h3=document.createElement("h3");h3.style.cssText="font-size:16px;color:#0284c7;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:8px";h3.textContent="📢 공지사항 및 구매대행 환불정책";
+  var dv=document.createElement("div");dv.style.whiteSpace="pre-wrap";dv.textContent=pol||defPol;
+  nb.appendChild(h3);nb.appendChild(dv);
+}
 function load(){
   fetch(DB+"/items.json").then(function(r){return r.json()}).then(function(d){
     items=new Array();
@@ -200,39 +213,17 @@ function callTel(){if(!cfg.tel)return alert("전화번호가 아직 등록되지
 function cpTel(){if(navigator.clipboard)navigator.clipboard.writeText(cfg.tel);alert("전화번호가 복사되었습니다: "+cfg.tel)}
 function goKakao(){if(!cfg.kakao)return alert("카카오톡 상담 링크가 아직 등록되지 않았습니다.");var u=cfg.kakao.trim();if(u.indexOf("http")!==0)u="https:"+"//"+u;window.open(u,"_blank")}
 function ui(){
-  document.getElementById("tag").classList.toggle("hide",!on);
-  document.getElementById("bQ").classList.toggle("hide",!on);
-  document.getElementById("bA").classList.toggle("hide",!on);
-function det(x){
-  curItem=x;
-  var isLocal=(x.type==="local");
-  var badge=document.getElementById("dTypeBadge");
-  badge.textContent=isLocal?"🇰🇷 현지 매물":"🇯🇵 구매대행 매물";
-  badge.style.background=isLocal?"#059669":"#0284c7";
-  document.getElementById("bEditItem").classList.toggle("hide",!on);
-  document.getElementById("dTit").textContent=x.t;
-  document.getElementById("dPrc").textContent=x.p;
-  document.getElementById("dDesc").textContent=x.d||"상세 문의 바랍니다.";
-  var img=document.getElementById("dImg"),tb=document.getElementById("dThumbs");tb.innerHTML="";var imgs=x.imgs||(x.i?new Array(x.i):new Array());
-  if(imgs.length){img.src=imgs[0];img.classList.remove("hide");imgs.forEach(function(s,idx){var t=document.createElement("img");t.src=s;if(idx===0)t.className="on";t.onclick=function(){img.src=s;tb.querySelectorAll("img").forEach(function(z){z.classList.remove("on")});t.className="on"};tb.appendChild(t)})}else{img.classList.add("hide")}
-  om("mD");
+document.getElementById("tag").classList.toggle("hide",!on);
+document.getElementById("bQ").classList.toggle("hide",!on);
+document.getElementById("bA").classList.toggle("hide",!on);
+document.getElementById("bI").classList.toggle("hide",!on);
+document.getElementById("bN").classList.toggle("hide",!on);
+document.getElementById("bP").classList.toggle("hide",!on);
+document.getElementById("bS").classList.toggle("hide",!on);
+document.getElementById("bO").classList.toggle("hide",!on);
+document.getElementById("bEditItem").classList.toggle("hide",!on);
+draw();
 }
-function zm(){var s=document.getElementById("dImg").src;if(s){document.getElementById("zImg").src=s;om("mZ")}}
-function draw(){
-  var b=document.getElementById("list");b.innerHTML="";
-  var l=items.filter(function(x){
-    var tp=x.type||"proxy";
-    return (sec==="all"||tp===sec)&&(cat==="all"||x.cat===cat);
-  });
-  if(!l.length){b.innerHTML="<div style='color:#64748b;font-size:13px'>등록된 매물이 없습니다.</div>";return}
-  l.forEach(function(x){
-    var d=document.createElement("div");d.className="card";d.onclick=function(){det(x)};var imgs=x.imgs||(x.i?new Array(x.i):new Array());
-    if(imgs.length){var im=document.createElement("img");im.src=imgs[0];im.style.cssText="width:100%;height:135px;object-fit:cover;border-radius:8px;margin-bottom:8px";d.appendChild(im);if(imgs.length>1){var bg=document.createElement("span");bg.className="cnt";bg.textContent="+"+(imgs.length-1)+"장";d.appendChild(bg)}}
-    var isLocal=(x.type==="local");
-    var tBadge="<span class='t-badge "+(isLocal?"t-local":"t-proxy")+"'>"+(isLocal?"🇰🇷 현지 매물":"🇯🇵 구매대행")+"</span><br>";
-    var h=document.createElement("div");h.innerHTML=tBadge+"<strong>"+x.t+"</strong><p style='color:#0284c7;font-size:13px;font-weight:700;margin-top:4px'>"+x.p+"</p>";d.appendChild(h);
-    if(on){
-      var row=document.createElement("div");row.style.cssText="display:flex;gap:4px;margin-top:8
 function det(x){
   curItem=x;
   var isLocal=(x.type==="local");
