@@ -175,3 +175,6 @@ function svSet(){
 }
 function shrink(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var cv=document.createElement("canvas"),w=im.width,h=im.height;if(w>700){h=Math.round(h*700/w);w=700}cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",0.6))};im.src=e.target.result};r.readAsDataURL(f)})}
 function pickFiles(inp){var fl=inp.files,ts=new Array();for(var i=0;i<fl.length;i++){ts.push(shrink(fl.item(i)))}Promise.all(ts).then(function(arr){arr.forEach(function(s){buf.push(s);var im=document.createElement("img");im.src=s;document.getElementById("pBox").appendChild(im)});document.getElementById("pCnt").textContent="선택된 사진: "+buf.length+"장 (계속 추가 가능)";inp.value=""})}
+</script>
+</body>
+</html>
