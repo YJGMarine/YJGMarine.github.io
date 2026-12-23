@@ -120,7 +120,7 @@ function openQList(){
   fetch(DB+"/quotes.json").then(function(r){return r.json()}).then(function(d){
     bx.innerHTML="";if(!d){bx.innerHTML="<div style='color:#64748b'>접수된 견적 문의가 없습니다.</div>";return}
     Object.keys(d).reverse().forEach(function(k){
-      var q=d[k],el=document.createElement("div");el.className="q-item";
+      var q=d.valueOf()[k],el=document.createElement("div");el.className="q-item";
       el.innerHTML="<div style='display:flex;justify-content:space-between;color:#0284c7;font-weight:700'><span>"+q.nm+" ("+q.tl+")</span><span style='font-size:11px;color:#64748b'>"+(q.dt||"")+"</span></div><div style='margin-top:4px;font-weight:700'>희망모델: "+(q.md||"미지정")+"</div><div style='margin-top:4px;color:#334155;white-space:pre-wrap'>"+(q.ms||"")+"</div>";
       var del=document.createElement("button");del.textContent="삭제";del.style.cssText="background:#ef4444;color:#fff;margin-top:8px;padding:4px 8px;font-size:11px";
       del.onclick=function(){if(confirm("문의 내역을 삭제할까요?"))fetch(DB+"/quotes/"+k+".json",{method:"DELETE"}).then(openQList)};
@@ -182,7 +182,7 @@ function drawPol(){document.getElementById("noticeBox").innerHTML="<h3 style='fo
 function load(){
   fetch(DB+"/items.json").then(function(r){return r.json()}).then(function(d){
     items=new Array();
-    if(d){Object.keys(d).forEach(function(k){var o=d[k];o.key=k;if(!o.type)o.type="proxy";items.unshift(o)})}
+    if(d){Object.keys(d).forEach(function(k){var o=d.valueOf()[k];o.key=k;if(!o.type)o.type="proxy";items.unshift(o)})}
     draw();
   });
   fetch(DB+"/adm.json").then(function(r){return r.json()}).then(function(d){if(d&&d.id&&d.pw)adm=d});
@@ -203,7 +203,6 @@ function ui(){
   document.getElementById("tag").classList.toggle("hide",!on);
   document.getElementById("bQ").classList.toggle("hide",!on);
   document.getElementById("bA").classList.toggle("hide",!on);
-  document.getElementById("bI").classList.toggle("hide",!on);
 function det(x){
   curItem=x;
   var isLocal=(x.type==="local");
