@@ -175,6 +175,8 @@ function svSet(){
 }
 function shrink(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var cv=document.createElement("canvas"),w=im.width,h=im.height;if(w>700){h=Math.round(h*700/w);w=700}cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",0.6))};im.src=e.target.result};r.readAsDataURL(f)})}
 function pickFiles(inp){var fl=inp.files,ts=new Array();for(var i=0;i<fl.length;i++){ts.push(shrink(fl.item(i)))}Promise.all(ts).then(function(arr){arr.forEach(function(s){buf.push(s);var im=document.createElement("img");im.src=s;document.getElementById("pBox").appendChild(im)});document.getElementById("pCnt").textContent="선택된 사진: "+buf.length+"장 (계속 추가 가능)";inp.value=""})}
+function add(){var c=document.getElementById("aCat").value,t=document.getElementById("aTit").value,p=document.getElementById("aPrc").value,d=document.getElementById("aDesc").value;if(!t)return alert("모델명 입력");var btn=document.getElementById("btnSv");btn.disabled=true;btn.textContent="저장 중...";fetch(DB+"/items.json",{method:"POST",body:JSON.stringify({cat:c,t:t,p:p||"견적문의",d:d,imgs:buf})}).then(function(r){btn.disabled=false;btn.textContent="등록";if(!r.ok)return alert("저장 실패");document.getElementById("aTit").value="";document.getElementById("aPrc").value="";document.getElementById("aDesc").value="";buf=new Array();cm("mA");load()})}
+ui();load();
 </script>
 </body>
 </html>
